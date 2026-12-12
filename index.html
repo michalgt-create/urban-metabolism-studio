@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="Urban Metabolism — An interactive design research archive exploring urban metabolism through generative art, environmental data and human interaction.">
+<title>URBAN METABOLISM / Interactive Design Research Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#040509;--ink:#f2f2ed;--muted:#aaafb3;--line:#292d31;--accent:#93e3e3;--pad:clamp(24px,5vw,100px)}
+body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:inherit;text-decoration:none}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+header,nav,.identity,.row,.controls,.cta,.tag,.link,.item,footer,.top{display:flex;align-items:center}
+header,footer,.row,.top{justify-content:space-between}
+header,main,footer{max-width:2100px;margin:auto}
+header{height:100px;margin:0 auto;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.identity{text-align:left;gap:16px}
+.identity svg{color:var(--accent);width:53px}
+.identity b{display:block;font-size:clamp(15px,1.36vw,25px);font-weight:600;letter-spacing:.065em;line-height:1.22}
+.identity small{font-size:12px;color:var(--muted);letter-spacing:.035em}
+nav{gap:clamp(20px,3vw,52px);font-size:14px;color:var(--muted)}
+nav a{color:var(--ink);position:relative}
+nav a:after{content:'';position:absolute;height:1px;background:var(--accent);bottom:-8px;left:0;right:0}
+#lang{padding-inline-start:24px;border-inline-start:1px solid #373b3e;color:var(--ink)}
+.hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(550px,min(49vw,71svh),995px);padding:50px var(--pad);overflow:hidden}
+.art{position:absolute;inset:0 0 0 auto;width:69%;display:block;z-index:-1;overflow:hidden}
+.art img{height:100%;width:100%;object-fit:cover;object-position:center;transition:transform 1.2s}
+.art:hover img{transform:scale(1.02)}
+.art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 27%),linear-gradient(0deg,var(--bg),transparent 10% 89%,var(--bg) 100%)}
+.copy{width:47%;pointer-events:none}
+.copy a,.copy button{pointer-events:auto}
+.tag,.mono,.meta,dt{font:11px/1.4 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase}
+.tag{gap:14px;color:var(--accent);font-size:12px}
+.tag i{height:1px;width:36px;background:currentColor;opacity:.6}
+.tag span:last-child{color:#c2c5c9}
+h1,h2,h3,p,dl{margin:0}
+h1{font-size:clamp(56px,5.82vw,125px);font-weight:400;letter-spacing:-.065em;line-height:1.02;margin:28px 0 22px}
+h1 em{font:italic 1.08em/.96 Georgia,'Times New Roman',serif;letter-spacing:-.05em}
+.copy p{font-size:clamp(16px,1.22vw,23px);line-height:1.55;max-width:24em;color:#c0c3c6;text-wrap:pretty}
+.cta{margin:34px 0 24px;gap:28px;flex-wrap:wrap}
+.link{font-size:14px;gap:22px;background:var(--ink);color:#080a0d;font-weight:500;border-radius:40px;padding:14px 23px;transition:background .25s}
+.link:hover{background:var(--accent);color:#080a0d}
+.link svg,.round svg{width:19px;height:19px}
+.notes{font-size:14px;display:flex;align-items:center;gap:10px}
+.notes:after{content:'+';font-size:20px;font-weight:300;color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);letter-spacing:.07em}
+.meta span:before,.status:before{content:'';display:inline-block;width:6px;height:6px;background:#ecb57d;border-radius:50%;margin-inline-end:9px;vertical-align:2px}
+.shelf,footer{margin-inline:var(--pad);border-top:1px solid var(--line)}
+.shelf{padding:20px 0 34px}
+.row{margin-bottom:18px}
+.mono{color:var(--muted);font-size:12px}
+.controls{gap:9px}
+.controls span{margin-inline-end:14px;font-size:11px;font-family:monospace;letter-spacing:.1em}
+.round{display:grid;place-items:center;width:36px;height:36px;border:1px solid #404448;border-radius:50%}
+.round:hover{border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.item{gap:clamp(12px,1.65vw,30px);padding:10px;position:relative;border:1px solid var(--line);text-align:start;transition:background .25s}
+.item:hover{background:#101317}
+.item[aria-pressed=true]{border-color:#729a9d;background:#0b1014}
+.item img{width:clamp(100px,11vw,218px);aspect-ratio:1.65;object-fit:cover}
+.item .mono{font-size:11px;color:#9ca2ad}
+.item[aria-pressed=true] .mono{color:var(--accent)}
+.item b{display:block;font-size:clamp(18px,1.55vw,32px);font-weight:400;letter-spacing:-.03em;line-height:1.2;margin:5px 0}
+.item small{color:var(--muted);font-size:12px}
+.item:after{content:'';position:absolute;inset-inline-end:22px;width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid #595e64}
+.item[aria-pressed=true]:after{background:var(--accent);border-color:var(--accent)}
+footer{padding:22px 0;color:var(--muted);font-size:13px}
+footer small{letter-spacing:.08em}
+dialog{width:min(560px,94vw);max-height:90svh;background:#101317;border:1px solid #393e43;color:var(--ink);padding:clamp(22px,3.2vw,56px)}
+dialog::backdrop{background:#02040ac9;backdrop-filter:blur(10px)}
+dialog h2{font-size:clamp(30px,3vw,48px);line-height:1.1;font-weight:400;letter-spacing:-.045em;margin:25px 0}
+dialog p{color:#c3c7ca;margin:15px 0}
+dialog h3{margin:2em 0 5px;font-weight:400;font-size:23px}
+dt,summary{border-top:1px solid #36383c;padding-top:15px;margin-top:15px;color:var(--accent)}
+dd{margin:6px 0 0}
+summary{cursor:pointer}
+dialog a{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-top:15px}
+html[lang=he] #bodyCopy,html[lang=he] #content,html[lang=he] .cta,html[lang=he] .meta{direction:rtl}
+html[lang=he] #bodyCopy{text-align:left}
+html[lang=he] .cta,html[lang=he] .meta{justify-content:flex-end;flex-direction:row-reverse}
+html[lang=he] dt{letter-spacing:0;font:14px Arial}
+@media(min-width:2100px){footer{margin:auto;padding-inline:var(--pad)}}
+@media(max-width:970px){.copy{width:53%}.art{width:70%}.art img{object-fit:contain}.copy p{max-width:19em}.item:after{display:none}.item b{font-size:16px}.cta{gap:16px}}
+@media(max-width:760px){
+header{height:auto;padding-block:22px;flex-wrap:wrap;gap:18px}.identity svg{width:42px}.identity small{font-size:11px}
+nav{width:100%;font-size:13px;gap:24px}#lang{margin-inline-start:auto}
+.hero{flex-direction:column;padding:0 0 30px;align-items:stretch;min-height:0}
+.art{position:relative;width:100%;aspect-ratio:1.54;z-index:0}
+.art:after{background:linear-gradient(0deg,var(--bg),transparent 15% 90%,var(--bg))}
+.art img{object-fit:cover}
+.copy{width:100%;padding:4px var(--pad) 0}
+h1{font-size:clamp(44px,10.6vw,70px);margin:16px 0}
+.copy p{max-width:32em}.cta{margin:22px 0;gap:20px}.link{padding:13px 19px;gap:12px}
+.cards{grid-template-columns:1fr;gap:12px}.item{gap:16px}.item img{width:29%}.item .mono{font-size:10px}
+.meta{font-size:10px}.tag{font-size:11px;gap:10px}
+footer{font-size:11px;gap:12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header>
+<a class="identity" href="#gallery">
+<svg viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><defs><path id="wave" d="M2 23 Q10 22 15 11 C24 -10 33 36 43 15 Q49 3 58 4"/></defs><use href="#wave"/><use href="#wave" y="5"/><use href="#wave" y="10"/><use href="#wave" y="15"/><use href="#wave" y="20"/><use href="#wave" y="25"/></svg>
+<span><b>URBAN METABOLISM</b><small>Interactive Design Research Studio</small></span></a>
+<nav><a href="#gallery" id="galleryLabel">Gallery</a><button id="concepts">Concepts</button><button id="about">About</button><button id="lang">עברית</button></nav>
+</header>
+<main id="gallery">
+<section class="hero" aria-labelledby="title">
+<a class="art" id="art" href="experiments/exp04/v001/" tabindex="-1"><img id="shot" src="previews/exp04-v001.jpg" alt="Suspended blue currents above amber traffic and layers of sediment"></a>
+<div class="copy" aria-live="polite">
+<div class="tag"><span id="exp">EXP 04</span><i></i><span>V001</span><span id="status">Prototype</span></div>
+<h1 id="title">What Remains<br><em>in the Air</em></h1>
+<p id="bodyCopy">Wind moves on. Traffic fades. A cross-section of Tel Aviv–Yafo holds the traces of a day in the air.</p>
+<div class="cta"><a class="link" id="launch" href="experiments/exp04/v001/"><span id="open">Open experiment</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg></a><button id="notes" class="notes">Study notes</button></div>
+<div class="meta"><span id="simulation">Simulated data only</span><time datetime="2026-12-12">12 DEC 2026</time></div>
+</div></section>
+<section class="shelf" aria-labelledby="indexLabel">
+<div class="row"><h2 class="mono" id="indexLabel">Experiment index</h2><div class="controls"><span id="position">01 / 02</span>
+<button id="prev" class="round" aria-label="Previous experiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<button id="next" class="round" aria-label="Next experiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div>
+<div class="cards">
+<button class="item" aria-pressed="true"><img src="previews/exp04-v001.jpg" alt=""><span><span class="mono">EXP 04 &nbsp; / &nbsp; V001</span><b>What Remains in the Air</b><small>Prototype · Current study</small></span></button>
+<button class="item" aria-pressed="false"><img src="previews/exp01-v001.jpg" alt=""><span><span class="mono">EXP 01 &nbsp; / &nbsp; V001</span><b>Breathing Membrane</b><small>Archived · Material study</small></span></button>
+</div></section>
+</main>
+<footer><small>TEL AVIV–YAFO &nbsp; / &nbsp; 2026</small><button id="preview">Download still ↓</button></footer>
+<dialog id="dialog" aria-labelledby="heading"><div class="top"><span id="eyebrow" class="mono"></span><button class="round" id="dismiss" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.item')];
+const studies=[
+{n:'04',title:'What Remains<br><em>in the Air</em>',status:['Prototype','אבטיפוס'],name:'מה שנשאר באוויר',
+text:[$('bodyCopy').textContent,'הרוח חולפת. התנועה דועכת. בחתך של תל אביב–יפו נשארות באוויר עקבות של יממה שלמה.'],
+question:['When rush hour ends, what remains suspended above the city?','מה נשאר תלוי מעל העיר כשהעומס בכבישים מתפוגג?'],
+data:['A simulated day of particles, traffic, noise, wind, heat and humidity. Water and streets form an imagined coastal section.','יממה מדומה של חלקיקים, תנועה, רעש, רוח, חום ולחות. הרחובות והמים יוצרים חתך מדומיין של עיר חוף.'],
+interaction:['Drag to orbit. Hold to expose earlier layers. Select a time or isolate a single current in the layers panel.','גררו לסיבוב העיר. לחיצה ממושכת חושפת שכבות קודמות. בחרו שעה או בודדו זרם בלוח השכבות.'],
+alt:$('shot').alt},
+{n:'01',title:'Breathing<br><em>Membrane</em>',status:['Archived','בארכיון'],name:'ממברנה נושמת',
+text:['A porous skin swells and contracts. The first material study asks what a city might let in and what it keeps out.','מעטפת נקבובית מתרחבת ומתכווצת. ניסוי חומרי ראשון שבוחן מה העיר מכניסה לתוכה ומה נשאר בחוץ.'],
+question:['Can a change in permeability make the act of breathing visible?','האם שינוי בחדירות החומר יכול להפוך את הנשימה לנראית?'],
+data:['Five simulated design values control transparency, aperture, wall thickness, particle density and breath amplitude. No air samples.','חמישה ערכי עיצוב מדומים קובעים שקיפות, פתחים, עובי דופן, צפיפות חלקיקים ומשרעת נשימה. אין מדידות אוויר.'],
+interaction:['Rotate, adjust five controls, then save a state and compare A with B.','סובבו את הגוף, שנו את חמשת המשתנים ושמרו מצב להשוואה בין A ל־B.'],
+alt:'A translucent porous shell suspended in darkness'}];
+let i=0,h=0;
+const tr=(en,he)=>h?he:en, path=s=>'experiments/exp'+s.n+'/v001/', photo=s=>'previews/exp'+s.n+'-v001.jpg';
+function select(k,focus=false){
+i=(k+studies.length)%studies.length;const s=studies[i];
+cards.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+$('shot').src=photo(s);$('shot').alt=s.alt;$('art').href=$('launch').href=path(s);
+$('exp').textContent='EXP '+s.n;$('status').textContent=s.status[h];$('title').innerHTML=s.title;$('bodyCopy').textContent=s.text[h];$('position').textContent='0'+(i+1)+' / 02';
+if(focus&&innerWidth<=760) $('gallery').scrollIntoView();
+}
+cards.forEach((el,j)=>el.onclick=()=>select(j,true));
+$('prev').onclick=()=>select(i-1,true);$('next').onclick=()=>select(i+1,true);
+$('lang').onclick=()=>{
+h=1-h;document.documentElement.lang=h?'he':'en';
+for(const [key,en,he] of [['lang','עברית','English'],['galleryLabel','Gallery','גלריה'],['concepts','Concepts','כיוונים'],['about','About','אודות'],['open','Open experiment','פתיחת הניסוי'],['notes','Study notes','על הניסוי'],['simulation','Simulated data only','נתונים מדומים בלבד'],['preview','Download still ↓','הורדת צילום ↓'],['indexLabel','Experiment index','אינדקס ניסויים']])$(key).textContent=tr(en,he);
+cards[0].querySelector('small').textContent=tr('Prototype · Current study','אבטיפוס · בפיתוח');cards[1].querySelector('small').textContent=tr('Archived · Material study','בארכיון · ניסוי חומרי');select(i)
+}
+function show(key,title,body){
+$('eyebrow').textContent=key;$('content').innerHTML='<h2 id="heading">'+title+'</h2>'+body;$('dialog').showModal();$('dialog').scrollTop=0
+}
+$('notes').onclick=()=>{let s=studies[i];show('EXP '+s.n+' / V001 · 12 DEC 2026',h?s.name:cards[i].querySelector('b').textContent,
+'<p>'+s.text[h]+'</p><dl>'+[[tr('Question','שאלת מחקר'),s.question[h]],[tr('Simulated data only','נתונים מדומים בלבד'),s.data[h]],[tr('Interaction','אינטראקציה'),s.interaction[h]]].map(([t,v])=>'<dt>'+t+'</dt><dd>'+v+'</dd>').join('')+'</dl><details><summary>'+tr('Version history','היסטוריית גרסאות')+'</summary><a href="'+path(s)+'">V001 · 12 DEC 2026 ↗</a><p>'+tr('First version. No previous releases.','גרסה ראשונה. אין גרסאות קודמות.')+'</p></details><a href="'+photo(s)+'" download="exp'+s.n+'-v001.jpg">'+tr('Download browser still ↓','הורדת צילום מהדפדפן ↓')+'</a>')};
+$('concepts').onclick=()=>show('02 / 03',tr('Future studies','כיוונים עתידיים'),'<p>'+tr('Two open questions. Both are concepts awaiting a first experiment.','שתי שאלות פתוחות. שני הכיוונים נמצאים בשלב הרעיון בלבד.')+'</p><h3 dir="ltr">02 &nbsp; Material Memory</h3><p>'+tr('If the air clears, how long should the material remember?','כשהאוויר מתנקה, כמה זמן החומר אמור לזכור?')+'</p><h3 dir="ltr">03 &nbsp; Urban Weave</h3><p>'+tr('Where do the rhythms of a street and the wind from the sea cross?','היכן מצטלבים קצב הרחוב והרוח שמגיעה מהים?')+'</p>');
+$('about').onclick=()=>show('Interactive Design Research Studio','Urban Metabolism','<p>'+tr('Tel Aviv–Yafo takes in air, moves people and leaves a residue. These experiments explore how a visitor might sense processes that unfold at different speeds.','תל אביב–יפו קולטת אוויר, מניעה אנשים ומשאירה משקעים. הניסויים בוחנים כיצד מבקר יכול לחוש תהליכים שמתרחשים בקצבים שונים.')+'</p><p>'+tr('EXP 04 is the current prototype. EXP 01 preserves an earlier material study. Both use simulation only. Neither uses a camera, a microphone or live measurements.','EXP 04 הוא האבטיפוס הנוכחי. EXP 01 מתעד ניסוי חומרי מוקדם. שניהם מבוססים על הדמיה בלבד ופועלים ללא מצלמה, מיקרופון או מדידות חיות.')+'</p>');
+$('preview').onclick=()=>{const a=document.createElement('a');a.href=photo(studies[i]);a.download='exp'+studies[i].n+'-v001.jpg';a.click()};
+$('dismiss').onclick=()=>$('dialog').close();
+document.addEventListener('keydown',e=>{if(!$('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key))select(i+(e.key==='ArrowLeft'?-1:1))});
+</script></body></html>

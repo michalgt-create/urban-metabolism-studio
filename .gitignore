@@ -1,0 +1,17 @@
+# Only the release surface is tracked.
+*
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/index.html
+!/README.md
+!/CHANGELOG.md
+!/experiments/
+!/experiments/exp[0-9][0-9]/
+!/experiments/exp[0-9][0-9]/v[0-9][0-9][0-9]/
+!/experiments/exp[0-9][0-9]/v[0-9][0-9][0-9]/index.html
+!/previews/
+!/previews/exp[0-9][0-9]-v[0-9][0-9][0-9].jpg
+!/documentation/
+!/documentation/SHA256SUMS
+!/documentation/CATALOG.md
