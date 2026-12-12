@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<!-- Urban Metabolism / EXP 04 v001 · 12 Dec 2026
+A new, standalone study after Living Matter and Time & Memory. Separate
+currents, pulses, particulate clouds and temporal strata share a tilted
+coastal coordinate system. Offline simulation, no external calls.
+EXP 01 and original sources preserved independently. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Urban Metabolism | מה שנשאר באוויר · EXP 04</title>
+<style>
+:root{color-scheme:dark;--ivory:#f3eee0;--soft:#a4b2bc;--amber:#ebbd8b;--bg:#030609;--line:#ffffff25;--pad:clamp(21px,3.2vw,66px);--side:0px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Arial,sans-serif;color:var(--ivory);background:var(--bg);overflow:hidden}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;padding:0 13px;min-height:38px;transition:background .18s,color .18s}
+button:hover{background:#ffffff12;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #f4c69b;outline-offset:3px}
+button[aria-pressed=true]{color:var(--amber);background:#eab28614;border-color:#d9a57850}
+button.round{width:39px;height:39px;padding:0;flex-shrink:0;border-color:var(--line)}
+svg{stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px;flex-shrink:0}
+h1,h2,h3,p{margin:0;font-weight:normal}
+code,.meta,time,.clock{font-family:Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums;direction:ltr}
+.meta{font-size:11px;letter-spacing:.15em;color:var(--soft)}
+[hidden]{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stage{position:fixed;inset:0 var(--side) 0 0;isolation:isolate;overflow:hidden}
+#scene{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#scene:active{cursor:grabbing}
+#stage:before,#stage:after{content:'';position:absolute;z-index:1;pointer-events:none;left:0;right:0;height:15%;top:0;background:linear-gradient(#030609be,transparent)}
+#stage:after{top:auto;bottom:0;transform:rotate(180deg);height:20%;background:linear-gradient(#030609f2,transparent)}
+header,.transport,.hint,#return,#simulation,#landmarks{position:absolute;z-index:2;}
+header{left:var(--pad);right:var(--pad);top:clamp(17px,3.55vh,41px);display:flex;justify-content:space-between;align-items:flex-start;gap:15px;direction:ltr;pointer-events:none}
+.title .meta{color:#b6c3c8;display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:.2em}
+.title .meta:before{content:'';height:1px;width:26px;background:#e7bc84}
+h1{font:400 clamp(29px,2.55vw,52px)/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.034em;margin-top:7px;text-shadow:0 2px 10px #000}
+h1 i{color:#e9ceb0;font-weight:400}
+nav{display:flex;direction:rtl;align-items:center;gap:8px;pointer-events:auto}
+nav button,#return{font-size:14px;background:#060b10b3;border-color:var(--line);backdrop-filter:blur(10px)}
+#simulation{right:var(--pad);top:calc(clamp(17px,3.55vh,41px) + 51px);display:flex;align-items:center;gap:8px;pointer-events:none;font-size:12px;color:var(--amber);text-shadow:0 1px 5px black}
+#simulation:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.transport{display:flex;bottom:clamp(20px,4vh,56px);left:var(--pad);right:var(--pad);gap:clamp(16px,2vw,36px);align-items:center;direction:ltr}
+.timebox,.tools{display:flex;align-items:center;gap:13px}.tools{gap:7px}.tools button{background:#050a0d88}
+#play{width:45px;height:45px;border:1px solid #f5ecda88;background:#f5ecda;color:#090f16;min-height:0}
+.clock{font-size:clamp(27px,2.4vw,43px);letter-spacing:-.065em;font-weight:400;line-height:1.15}
+#day{display:block;color:#bdc6cd;font-size:12px;direction:rtl;text-align:left}
+.timeline{flex:1;min-width:0;position:relative}
+#time{display:block;width:100%;margin:0;height:26px;appearance:none;direction:ltr;background:transparent;--p:74.25%;--track:linear-gradient(90deg,#9dcfdc 0%,#f8c98c var(--p),#424b53 var(--p))}
+#time::-webkit-slider-runnable-track{background:var(--track);height:2px}
+#time::-moz-range-track{background:var(--track);height:2px}
+#time::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#ffe2bb;box-shadow:0 0 13px #ffb657cc;margin-top:-4px}
+#time::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#ffe2bb;border:none}
+.ticks{display:flex;justify-content:space-between;gap:0}
+.ticks button{font:11px Consolas,monospace;min-height:20px;padding:0 2px;color:var(--soft);direction:ltr}
+.ticks button:hover{color:white}
+.hint{left:var(--pad);bottom:calc(clamp(20px,4vh,56px) + 79px);font-size:13px;color:#b7c3cc;pointer-events:none;text-shadow:0 1px 6px #000;transition:opacity .55s;direction:rtl}
+.hint.fade{opacity:0}
+#return{left:var(--pad);top:24px;display:none}
+#landmarks{inset:0;pointer-events:none;z-index:1}
+#landmarks span{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:4px 9px 5px;border-radius:4px;background:#030609d6;font-size:13px;color:#f2e9d6;border:1px solid #ffffff36}
+#landmarks span:after{content:'';position:absolute;left:50%;height:23px;top:100%;border-left:1px solid #e3d8baaa}
+#aside{position:fixed;top:0;right:0;bottom:0;background:#0b1016;border-left:1px solid var(--line);width:var(--side);overflow-y:auto;scrollbar-width:thin;z-index:5}
+section.pane{padding:28px 25px}
+body.studio{--side:338px}
+.sectionTop{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:15px}
+h2{font-size:26px;line-height:1.3;letter-spacing:-.02em}
+.sectionTop .meta{color:var(--amber);text-align:right;margin-bottom:5px}
+#close{font-size:23px}#all{padding:0 4px;color:var(--amber);font-size:13px}
+#layerlist{margin:7px 0 14px}
+.layer{display:flex;align-items:center;width:100%;justify-content:space-between;text-align:right;border:0;border-bottom:1px solid #ffffff14;border-radius:0;padding:12px 0;gap:8px}
+.layer[aria-pressed=true]{background:transparent;color:var(--ivory);border-color:#ffffff14}
+.layer[aria-pressed=false]{color:#9da5ad}
+.layer:hover{background:#ffffff05}
+.layer .dot{display:block;width:8px;height:8px;flex-shrink:0;background:var(--d);box-shadow:0 0 9px var(--d);border-radius:50%}
+.layer[aria-pressed=false] .dot{background:none;box-shadow:none;border:1px solid var(--d)}
+.layer div{flex:auto}
+.layer small{display:block;font-size:12px;color:var(--soft);margin-top:3px}
+.layer em{font-size:12px;font-style:normal;color:var(--d)}
+#values{font-size:13px;margin-top:23px}
+#values div{margin:7px 0}
+#values code{font-size:12px;letter-spacing:.02em}
+#past{display:flex;gap:5px;direction:ltr;align-items:end;height:40px}
+#past span{flex:1;background:linear-gradient(#f3ad70,#813c49);min-height:2px;border-radius:2px 2px 0 0}
+.caption{font-size:12px;color:var(--soft)}
+#sites{width:100%;border:1px solid var(--line);margin-top:15px;font-size:14px}
+dialog{background:#0b1118;color:var(--ivory);width:min(640px,94vw);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:clamp(20px,3vw,36px);scrollbar-width:thin}
+dialog::backdrop{background:#000a;backdrop-filter:blur(9px)}
+dialog p{color:#c0cbd1;line-height:1.65;margin:10px 0 16px}
+dialog h3{margin-top:20px;color:var(--amber);font-size:17px}
+dialog details{border-top:1px solid var(--line);padding:13px 0;line-height:1.6}
+summary{cursor:pointer}
+dialog details p{font-size:14px}
+.ref{color:#a9d4de;overflow-wrap:anywhere;user-select:all;direction:ltr;text-align:left;font:12px/1.7 Consolas,monospace;margin-top:6px}
+#loading{position:absolute;inset:48% 5% auto;color:#d6d5c9;text-align:center;letter-spacing:.05em;pointer-events:none}
+body.art{--side:0px}
+.art header,.art .transport,.art .hint,.art #aside,.art #landmarks,.art #stage:before,.art #stage:after{display:none}
+.art #simulation{top:30px;opacity:.78}.art #return{display:flex}
+.art.still #return:not(:focus-visible){opacity:0}.art.still #scene{cursor:none}
+@media(min-width:801px) and (max-width:1150px){.studio nav button span,.studio .ticks button:nth-child(even){display:none}.studio nav button{width:39px;padding:0}.studio .tools{gap:3px}.studio .transport{gap:10px}}
+@media(max-width:800px){
+:root{--pad:16px}header{top:16px}.title .meta{font-size:8px;letter-spacing:.12em;gap:6px}.title .meta:before{width:13px}
+h1{font-size:clamp(20px,4.7vw,30px);margin-top:5px}
+nav{gap:5px}nav button span,.ticks button:nth-child(even){display:none}
+nav button,button.round{width:34px;min-height:34px;height:34px;padding:0}svg{width:16px;height:16px}
+#simulation{top:68px;font-size:11px}.transport{flex-wrap:wrap;gap:9px;bottom:16px}
+.timebox{gap:10px}.tools{margin-left:auto;gap:4px}
+.timeline{order:3;flex-basis:100%}
+.hint{right:var(--pad);bottom:130px;font-size:12px;text-align:center}
+body.studio{--side:min(360px,100vw)}.studio #stage{right:0}
+#aside{box-shadow:-30px 0 80px #0008}
+}
+@media(max-width:460px){.studio #aside{height:54dvh;top:auto;width:100%;border-top:1px solid var(--line)}.studio #stage{bottom:54dvh}.studio header,.studio .transport,.studio .hint{display:none}.studio #simulation{top:10px}.studio section.pane{padding:16px 23px}.studio .sectionTop{margin-bottom:5px;padding-bottom:11px}h1{max-width:153px}.title .meta{letter-spacing:.06em}.tools button.round{width:31px;min-height:31px;height:31px}#play{width:37px;height:37px}}
+@media(max-height:500px){.transport{bottom:8px;flex-wrap:nowrap}.hint{display:none}.timeline{order:0;flex-basis:auto}.tools{margin:0}#simulation{top:54px}header{top:12px}}
+@media(max-width:1150px){.ticks button:nth-child(even){display:none}}
+@media(max-width:380px){.ticks button{font-size:10px;padding:0}}
+@media(max-width:800px) and (max-height:500px){.ticks button:nth-child(4n+3){display:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+ <canvas id="scene" tabindex="0" aria-label="תל אביב כגוף חי. גרירה לסיבוב, לחיצה ממושכת לחשיפת שכבות זמן."></canvas>
+ <div id="landmarks" hidden></div>
+ <header>
+  <div class="title"><div class="meta">TEL AVIV–YAFO &nbsp; / &nbsp; EXP 04</div><h1>Urban <i>Metabolism</i></h1></div>
+  <nav><button id="open" title="שכבות העיר · L"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>שכבות</span></button>
+  <button id="info" title="על היצירה, הפעלה ומקורות"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>על היצירה</span></button>
+  <button id="show" title="מצב תערוכה במסך מלא · H"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg><span>תערוכה</span></button></nav>
+ </header>
+ <div id="simulation">כל הנתונים מדומים</div>
+ <div id="loading">העיר מתעוררת</div>
+ <button id="return">חזרה לסטודיו · H</button>
+ <div class="hint">גרירה לסיבוב העיר &nbsp; · &nbsp; לחיצה ממושכת לחשיפת העבר</div>
+ <div class="transport">
+  <div class="timebox"><button id="play" class="round" title="השהיית התנועה · רווח"></button><div><div id="clock" class="clock">17:49</div><span id="day">שעות הערב</span></div></div>
+  <div class="timeline"><input dir="ltr" id="time" type="range" min="0" max="1439" value="1069" step="1" aria-label="בחירת שעה ביום המדומה"><div class="ticks" id="ticks"></div></div>
+  <div class="tools">
+   <button class="round" id="auto" title="התקדמות השעון · T"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
+   <button class="round" id="marks" title="נקודות ציון · N"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg></button>
+   <button class="round" id="cut" title="חתך זמן · M"><svg viewBox="0 0 24 24"><path d="M2 8q5-3 10 0t10 0M2 13q5-3 10 0t10 0M2 18q5-3 10 0t10 0"/></svg></button>
+   <button class="round" id="home" title="חזרה למבט הראשון · R"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></svg></button>
+  </div>
+ </div>
+</main>
+<aside id="aside" hidden aria-label="שכבות העיר">
+ <section class="pane">
+  <div class="row sectionTop"><div><div class="meta">STUDIO &nbsp; / &nbsp; 04.001</div><h2>שכבות העיר</h2></div><button id="close" class="round" title="סגירה">×</button></div>
+  <div class="row"><span class="caption">לחיצה מציגה או מסתירה שכבה</span><button id="all">הצגת הכול</button></div>
+  <div id="layerlist"></div>
+  <button id="sites">הנתונים ומקורות המחקר</button>
+  <div id="values"></div>
+  <div id="past"></div>
+  <div class="row caption"><span>לפני שעה</span><span>לפני שש שעות</span></div>
+  <p class="caption" style="margin-top:16px" id="quality"></p>
+ </section>
+</aside>
+<dialog id="about" aria-labelledby="abouttitle">
+ <div class="row sectionTop"><div><div class="meta">URBAN METABOLISM &nbsp; / &nbsp; 04.001</div><h2 id="abouttitle">מה שנשאר באוויר</h2></div><button id="done" class="round" title="סגירה">×</button></div>
+ <p>המכוניות כבר עברו. האוויר עוד נושא את עקבות השעה שבה עברו כאן. מה נשאר בתל אביב אחרי שהעומס ברחובות דועך?</p>
+ <p>נסי לעבור מ־18:00 ל־22:00. עקבי אחרי האור שנע באיילון ואחרי השכבות שתחתיו. כל קפל למטה מייצג את ריכוז החלקיקים המדומה בשעה קודמת. זהו זיכרון חזותי של שש דגימות, ללא חישוב של משקע פיזי.</p>
+ <details id="guide" open><summary>איך לחקור את העיר</summary>
+ <p>גררי את העיר לסיבוב ולהטיה. גלגלת העכבר או מקשי הפלוס והמינוס משנים את המרחק. כפתור הסיכה מציג נקודות ציון סכמטיות. הגאומטריה צוירה ידנית בהשראת תוואי העיר.</p>
+ <p>הזזת הסמן מדמה נוכחות. לחיצה ממושכת מדמה עוצמת קול ופותחת חתך מקומי. לחצי על שלושת הגלים כדי להשאיר את חתך הזמן פתוח. המצלמה והמיקרופון כבויים. רעש התחבורה המדומה הוא ערוץ עצמאי.</p>
+ <p>בחירת שעה מקבעת אותה ומאפשרת לתנועה להמשיך. לחצי על השעון כדי להחזיר את המחזור האוטומטי. יממה נמשכת שלוש דקות. רווח עוצר הכול. בתצוגת תערוכה, הזיזי את הסמן כדי לחזור.</p>
+ <p dir="ltr" class="meta">H · EXHIBIT &nbsp; F · FULLSCREEN &nbsp; R · RESET &nbsp; M · SECTION &nbsp; L · LAYERS &nbsp; N · PLACES &nbsp; T · CLOCK</p></details>
+ <h3 id="research">מחקר מקורות · 12.12.2026</h3>
+ <p>כל הערכים המוצגים נוצרו להדגמה. המקורות הבאים נבדקו לפי התיעוד בלבד. הכתובות ניתנות להעתקה. היצירה פועלת ללא רשת וללא שמירת מידע על מבקרים.</p>
+ <details><summary>אוויר · מדידת חלקיקים בתחנה</summary>
+ <p>מנ״א מציג מידע עדכני ראשוני ודוחות. יש לבדוק ערוץ PM2.5, יחידות, חלון מיצוע ודגלי איכות. דוח ניידת 5 בדרך נמיר 75 מתעד מדידות מ־22.4.2023 עד 22.1.2024. נתון מסכם בדוח אינו סדרה שעתית. טרם אומת ממשק פומבי מורשה לשליפה רציפה. נתוני CAMS בסקיצות הם תוצר מודל.</p>
+ <div class="ref">https://air.sviva.gov.il/</div><div class="ref">https://www.gov.il/BlobFolder/dynamiccollectorresultitem/nayedetnituravirnamir0124/he/freedom_of_information_nayedetnituravirnamir0124.pdf</div></details>
+ <details><summary>תחבורה · נפח תנועה מול תחבורה ציבורית</summary>
+ <p>משרד התחבורה פרסם ספירות באיילון וברמפות ברבעי שעה, לפי כיוון, בשבועות ב־2019 וב־2021. נבחר מקטע וכיוון ונחבר רק ארבעה רבעים שלמים לשעה, בלי לספור את אותם כלי רכב במקטעים שונים. רישיון הייחוס מחייב קרדיט. לוחות GTFS מייצגים תכנון. תחזיות הגעה של SIRI אינן מדידה של כלל המכוניות.</p>
+ <div class="ref">https://data.gov.il/he/datasets/ministry_of_transport/ayalontrafficcounts</div><div class="ref">https://www.gov.il/he/pages/real_time_information_siri</div></details>
+ <details><summary>רוח ומזג אוויר · תצפיות תחנה</summary>
+ <p>שמ״ט, תל אביב חוף. יש לאמת את מזהה התחנה, זמינות מד רוח, טמפרטורה ולחות ותוקף התצפיות בתאריך המבוקש. לארכיון אפשר לבדוק ייצוא היסטורי. ממשק התצפיות דורש אסימון גישה, שיישמר מחוץ לקובץ. כיוון הרוח מציין מהיכן היא נושבת. בשלב זה המיפוי הוא פרשנות אמנותית לזרימה.</p>
+ <div class="ref">https://ims.gov.il/he/node/183</div><div class="ref">https://ims.gov.il/he/data_gov</div><div class="ref">https://ims.gov.il/he/ObservationDataAPI</div></details>
+ <details><summary>רעש · מיפוי חיזוי ומדידות מקומיות</summary>
+ <p>עיריית תל אביב–יפו מציגה מפות חשיפה מחושבות לרעש תחבורה. דוח סביבתי סיפולוקס, עמ׳ 53 בקובץ, מתעד מדידות Leq נקודתיות ב־16.4.2024. אין ראיה לסדרה פתוחה ורציפה לכל העיר. מפת מודל יכולה לשמש רק כשכבת רקע מסומנת. קול של מבקר לעולם לא יומר לדציבלים עירוניים.</p>
+ <div class="ref">https://www.tel-aviv.gov.il/Residents/Environment/Pages/Noise.aspx</div>
+ <div class="ref">https://www.tel-aviv.gov.il/Residents/Development/DocLib/דוח%20סביבתי%20סיפולוקס.pdf#page=53</div></details>
+ <details><summary>מדוע הנתונים אינם מחוברים עדיין?</summary><p>לא אומתה חפיפת זמנים בין כל המקורות. המנגנון מפריד בין סוג המקור לבין מצב העדכון, ושומר מקור, אתר, זמן, משך, יחידה ואיכות. לפני ייבוא ייבדקו רישיון, אזור זמן ושעות קיץ, איכות, כיסוי וחוסרים. תקופה חסרה תסומן כחסרה. בעתיד אפשר יהיה להשוות סדרות משנים שונות בתאריכים גלויים.</p></details>
+</dialog>
+<script>
+'use strict';
+(()=>{
+// URBAN METABOLISM / experiment 04 / 001
+// Closed, deterministic 24 h study. No external reads or device access.
+// The archive contract is separate from signal mapping and from the visitor.
+const TAU=2*Math.PI,{cos,sin,pow,sqrt,exp,abs,floor,max,min}=Math,clamp=(x,l=0,h=1)=>max(l,min(h,x)),lerp=(a,b,t)=>a+t*(b-a),frac=x=>x-floor(x);
+const schema={
+ pm:['µg/m³',0,1000],traffic:['vehicles/h',0,1e6],noise:['dB(A)',0,180],
+ speed:['m/s',0,120],direction:['deg',0,360],temperature:['°C',-60,65],humidity:['%',0,100]
+};
+const sources=['measurement','model','schedule','prediction','simulation'];
+// A transport prediction or a scheduled trip is never a count. Keep source
+// class, temporal mode, validity and physical unit independent of each other.
+function checkSample(s){
+ if(!s||!Object.hasOwn(schema,s.key)||!sources.includes(s.kind)||!['archive','updating','simulation'].includes(s.mode)
+ ||(s.kind==='simulation')!==(s.mode==='simulation')||typeof s.source!=='string'||!s.source.trim()
+ ||typeof s.site!=='string'||!s.site.trim()||!Number.isFinite(s.start)||!Number.isFinite(s.seconds)||s.seconds<=0
+ ||(s.key==='traffic'&&['schedule','prediction'].includes(s.kind)))return null;
+ let [unit,lo,hi]=schema[s.key];
+ if(s.unit!==unit||!Number.isFinite(s.value)||s.value<lo||s.value>hi||!['verified','provisional','illustrative'].includes(s.quality))return null;
+ if((s.kind==='simulation')!==(s.quality==='illustrative'))return null;
+ return Object.freeze({...s})
+}
+function makeArchive(rows){
+ const tracks=new Map(Object.keys(schema).map(k=>[k,[]]));
+ for(const r of rows){const s=checkSample(r);if(s){
+   const l=tracks.get(s.key);
+   if(l.length&&['kind','source','mode','site','unit'].some(k=>l[0][k]!==s[k]))throw Error('Mixed series');
+   l.push(s)
+  }}
+ for(let values of tracks.values()){
+  values.sort((a,b)=>a.start-b.start);
+  for(let i=1;i<values.length;i++)if(values[i].start<values[i-1].start+values[i-1].seconds)throw Error('Overlapping intervals')
+ }
+ return {read(key,stamp){
+  const list=tracks.get(key)||[];let l=0,h=list.length;
+  while(l<h){let m=(l+h)>>1;if(list[m].start<=stamp)l=m+1;else h=m}
+  const v=list[l-1];return v&&stamp<v.start+v.seconds?v:null
+ }}
+}
+// Pure adapters. No URLs, I/O or tokens. Times entering this layer must be
+// UTC epoch seconds, with any station timezone converted before ingestion.
+// Resolve one physical series per channel upstream, never average sites here.
+const Adapters={
+ quarters(rows,site,start){
+  if(!Array.isArray(rows)||rows.length!==4)return null;
+  const list=rows.slice().sort((a,b)=>a.start-b.start);
+  if(!list.every((r,i)=>r.start===start+900*i&&r.site===site&&r.source===list[0].source&&
+    Number.isSafeInteger(r.count)&&r.count>=0&&r.valid===true&&r.seconds===900))return null;
+  return checkSample({key:'traffic',unit:'vehicles/h',value:list.reduce((n,r)=>n+r.count,0),source:list[0].source,
+    site,start,seconds:3600,kind:'measurement',mode:'archive',quality:list.every(r=>r.verified===true)?'verified':'provisional'})
+ },
+ weather(key,meta,channel){
+  if(!['speed','direction','humidity','temperature'].includes(key)||!channel||channel.status!==0||channel.valid!==true)return null;
+  return checkSample({...meta,key,value:channel.value,kind:'measurement'})
+ },
+ particulate(meta,pm25){return checkSample({...meta,key:'pm',value:pm25})},
+ acoustic(meta,level){return checkSample({...meta,key:'noise',value:level})}
+};
+
+// In this build only the synthetic source is active. Independent signals,
+// each with its own time response. No random values replace missing samples.
+const demo={read(k,sec){
+ const t=frac(sec/86400)*24;
+ const peak=(a,w)=>exp(-(((t-a)/w)**2));
+ const w=peak(14.6,4.5),am=peak(8.15,1.7),pm=peak(17.65,2.05);
+ const values={pm:8+29*peak(9.45,2.15)+48*peak(19.3,2.1)+6*peak(1,2.9)+2.7*cos(t*1.45),
+ traffic:210+3060*am+3560*pm+1040*peak(13,4.1)+640*peak(21,1.95),
+ noise:43+23*am+25*pm+19*peak(22,2)+14*peak(13,3.5)+2*sin(t*3),
+ speed:1.8+6.4*w+1.6*peak(17.9,2.7)+.68*cos(t*1.4),
+ direction:257+43*sin(t*.44)+27*cos(t*.7),temperature:20+10.5*w+1.9*pm,humidity:79-28*w+5*cos(t*.7)};
+ return checkSample({key:k,kind:'simulation',mode:'simulation',source:'studio-04',site:'schematic',start:sec,seconds:60,unit:schema[k][0],quality:'illustrative',value:values[k]})
+}};
+function mapFrame(source,hour){
+ const stamp=hour*3600,records={},get=k=>records[k]?.value??null;
+ for(let k in schema)records[k]=source.read(k,stamp);
+ const val=(k,lo,hi)=>get(k)===null?null:clamp((get(k)-lo)/(hi-lo));
+ const history=Array.from({length:6},(_,i)=>{
+  const record=source.read('pm',stamp-3600*(i+1));return record?clamp(record.value/65):null
+ });
+ return {records,history,air:val('pm',0,65),flow:val('traffic',0,4500),noise:val('noise',40,82),wind:val('speed',0,10),
+   dir:get('direction')===null?null:get('direction')*Math.PI/180,temp:val('temperature',15,35),humid:val('humidity',0,100)}
+}
+const visitor={x:-10,y:-10,near:0,voice:0,aim:false,hold:false,signal:false};
+// Input boundary for future local presence and level detectors, no capture.
+function sense(x,y,near,voice){visitor.x=x;visitor.y=y;visitor.aim=near;visitor.hold=voice}
+const layerKeys=['cloth','coast','roads','air','sound','archive'];
+const layers=Object.fromEntries(layerKeys.map(n=>[n,true]));
+let seed=482501;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const normal=()=>rnd()+rnd()+rnd()-1.5;
+const paths={
+ shore:[[-1.58,-.35],[-1.45,-.42],[-1.32,-.54],[-1.23,-.52],[-1.1,-.38],[-.93,-.32],[-.72,-.34],[-.37,-.36],[.08,-.41],[.49,-.38],[.84,-.405],[1.02,-.37],[1.53,-.275]],
+ ayalon:[[-1.5,.32],[-1.05,.48],[-.82,.51],[-.48,.43],[-.25,.33],[.11,.29],[.46,.36],[.73,.43],[.98,.5],[1.33,.54],[1.49,.65]],
+ river:[[.84,-.41],[.85,-.29],[.75,-.16],[.78,-.04],[.86,.06],[.78,.19],[.79,.36],[.91,.52],[.88,.71]],
+ roth:[[-.81,-.21],[-.74,-.085],[-.59,.022],[-.36,.11],[-.23,.106]],
+ namir:[[.11,.29],[.3,.22],[.65,.207],[.93,.16],[1.48,.14]],
+ jaffa:[[-1.54,-.235],[-1.25,-.21],[-1.1,-.165],[-.89,-.061],[-.61,.023],[-.24,.16],[.1,.3]],
+ hayarkon:[[-.78,-.29],[-.35,-.31],[.16,-.35],[.5,-.316],[.78,-.32]],
+ ibn:[[-.24,.11],[.04,.055],[.43,.003],[.76,-.04]],
+ diz:[[-.17,.046],[.02,-.14],[.19,-.181],[.42,-.215],[.75,-.24]],
+ king:[[-.67,-.27],[-.49,-.093],[-.19,-.08],[-.08,-.016]],
+ kaplan:[[-.12,-.31],[-.18,-.1],[-.21,.12],[-.115,.335],[-.06,.57]],
+ arloz:[ [.22,-.36],[.29,-.17],[.37,.04],[.44,.36],[.5,.52]],
+ kibbutz:[[-.91,-.33],[-.95,-.12],[-1.04,.16],[-1.05,.48],[-1.06,.64]]
+};
+function curve(points,u){
+ let k=clamp(u,0,.999999)*(points.length-1),i=floor(k),t=k-i;
+ const a=points[max(0,i-1)],b=points[i],c=points[i+1],d=points[min(points.length-1,i+2)];
+ return [0,1].map(j=>b[j]+.5*t*(c[j]-a[j]+t*(2*a[j]-5*b[j]+4*c[j]-d[j]+t*(3*b[j]-3*c[j]+d[j]-a[j]))))
+}
+function shore(x){
+ let a=paths.shore;for(let i=1;i<a.length;i++)if(a[i][0]>=x)return lerp(a[i-1][1],a[i][1],clamp((x-a[i-1][0])/(a[i][0]-a[i-1][0])));return -.275
+}
+const bump=(x,d)=>exp(-x*x/d);
+function ground(x,y){return .035*sin(6*x+4*y)+.036*sin(13*y-4*x)+.062*bump(x+.12,.26)+.019*cos(x*15+y*6)}
+const anchors=[[-1.31,-.46,'יפו'],[-.58,.024,'רוטשילד'],[.85,-.37,'שפך הירקון'],[.43,.36,'איילון']];
+// A point cloud in city coordinates. X follows the coast north, Y points
+// inland and Z records height above the present (or age below it).
+function cloud(n,generate){
+ let a=new Float32Array(n*8);for(let i=0;i<n;i++)a.set(generate(i,n),i*8);return a
+}
+const coast=cloud(34000,(i,n)=>{
+ let x=rnd()*3.13-1.58,band=floor(rnd()*23)/23,d=band*band*.38+.04*rnd();
+ return [x,shore(x),d,rnd(),normal(),normal(),band,i%4]
+});
+const strips=[];
+for(let [key,pts] of Object.entries(paths)){
+ let major=key==='ayalon',water=key==='river',line=key==='shore';
+ let n=major?6600:water?4000:line?4200:1600;
+ strips.push(cloud(n,(i,n)=>{
+  let u=rnd(),[x,y]=curve(pts,u),[ax,ay]=curve(pts,max(u-.003,0));
+  let L=sqrt((x-ax)**2+(y-ay)**2)||1;
+  let lane=rnd()>.5?1:-1,shift=lane*((major?.012:.003)+normal()*(water?.018:major?.011:line?.006:.004));
+  x+=shift*(y-ay)/L;y-=shift*(x-ax)/L;
+  return [x,y,ground(x,y)+.022+normal()*.009,u,lane,rnd(),major?2:water?3:line?4:1,normal()]
+ }))
+}
+// Street weave. Broken intervals keep courtyards and passages open.
+const weave=cloud(54000,()=>{
+ let x=3.02*rnd()-1.55,y=lerp(shore(x),.54+.05*sin(x*5),rnd());
+ const j=x<-.8,rot=.15+.32*j+.09*sin(7*x),dx=j?.056:.077,dy=.046;
+ let a=x-rot*y,b=y+rot*x;
+ if(rnd()<.52) a=Math.round(a/dx)*dx;else b=Math.round(b/dy)*dy;
+ x=(a+rot*b)/(1+rot*rot);y=(b-rot*a)/(1+rot*rot);
+ let gap=x>.72&&x<.95&&y>-.27;
+ return [x,y,ground(x,y)+normal()*.006,cos(44*x)*sin(61*y),rnd(),gap?.05:1,normal(),rnd()]
+});
+const towers=cloud(26000,()=>{
+ let x=Math.round((rnd()*2.77-1.42)*19)/19,y=Math.round((rnd()*.77-.295)*26)/26;
+ let val=.5+.5*sin(511*x+221*y+cos(y*89));
+ let z=.032+(.1+.37*bump(x+.06,.46)*bump(y-.23,.045)+.21*bump(x+.69,.035)*bump(y+.02,.012))*val*val;
+ let f=rnd(),edge=rnd()>.5?1:-1;
+ return [x+edge*.01,y+normal()*.02,ground(x,y),z,f,rnd(),val,normal()]
+});
+const strata=cloud(56000,(i,n)=>{
+ const band=i%6,side=rnd(),u=rnd(),x=3.04*u-1.54;
+ let y=side<.67?.49+.066*sin(4*x):side<.79?shore(x):lerp(shore(x),.52,rnd());
+ const f=pow(sin(Math.PI*u),.55),s=normal();
+ y=lerp(.025,y,.53+.47*f);
+ const z=ground(x,y)*.68-.077-(.05+.067*f)*(band+.17)+.034*sin(8*x+band*.53)+.011*sin(19*x+band*.73);
+ return [x,y,z,band,normal(),f,rnd(),s]
+});
+// Flight lines are sampled across folded, twisting sheets rather than sprites.
+const wind=cloud(70500,(i,n)=>{
+ let j=i%5,u=rnd(),v=floor(rnd()*69)/69-.5,fluff=rnd()**4;
+ return [u,v,j,normal()*fluff,normal()*fluff,rnd(),normal(),rnd()]
+});
+const smog=cloud(52500,(i,n)=>{
+ let j=i%4,phi=TAU*rnd(),v=rnd(),q=normal(),t=normal();
+ return [j,phi,v,q,t,normal(),rnd(),rnd()]
+});
+const sound=cloud(24800,(i,n)=>[i%3,TAU*rnd(),floor(rnd()*18)/18,rnd(),normal(),normal(),rnd(),rnd()]);
+const knots=[[-.17,.31],[-.78,-.061],[.44,.344]];
+const seeds=cloud(4900,()=>[normal()*2,normal()*1.7,normal()*1.98,rnd(),rnd(),rnd(),rnd(),rnd()]);
+const camera={yaw:.39,tilt:.715,zoom:1},clock={hour:17.82,t:0,auto:true,play:true,rate:1};
+let W,H,energy,scale,ox,oy,ct,st,cp,sp,lightX,lightY,focusRadius;
+function locate(w,h){
+ W=w;H=h;const along=abs(sin(camera.yaw)),oblique=abs(cos(camera.yaw));
+ scale=min(W/(2.48+1.66*oblique),H/(2.32+1.61*max(0,along-.41)*sin(camera.tilt)+.45*max(0,along-.41)))*camera.zoom;
+ ox=W*.5;oy=H*.522;ct=cos(camera.yaw);st=sin(camera.yaw);cp=cos(camera.tilt);sp=sin(camera.tilt);
+ lightX=visitor.x*W;lightY=visitor.y*H;focusRadius=(.38+.18*visitor.voice)*scale;
+}
+function projection(x,y,z){
+ let u=x*ct+y*st,v=y*ct-x*st,depth=v*cp+z*sp,p=scale/(1-.095*depth);
+ return [ox+u*p,oy+(v*sp-z*cp)*p]
+}
+// Linear additive radiance, subpixel splatting. No blending order changes as
+// the visitor rotates. The open section exposes the history hidden below.
+let ink=0,maskStrength=0,brightness=1;
+function dot(x,y,z,r,g,b,q){
+ let u=x*ct+y*st,v=y*ct-x*st,depth=v*cp+z*sp,p=scale/(1-.095*depth);
+ let X=ox+u*p,Y=oy+(v*sp-z*cp)*p;
+ if(X<0||Y<0||X>=W-1||Y>=H-1)return;
+ let a=X|0,d=Y|0,i=(a+W*d)*4;
+ q*=brightness*(1+.19*depth);
+ if(maskStrength>.001){
+  let dr=((X-lightX)**2+(Y-lightY)**2)/(focusRadius*focusRadius);
+  if(dr<1.8){
+   let spot=max(0,1-dr*.63);spot*=spot;
+   q*=max(.035,1+spot*maskStrength*ink);
+   if(ink>0){b+=spot*.47;g+=spot*.21}
+  }
+ }
+ let fx=X-a,fy=Y-d,A=q*(1-fx),B=q*fx;
+ const e=energy;let w=A*(1-fy);
+ e[i]+=r*w;e[i+1]+=g*w;e[i+2]+=b*w;
+ i+=4;w=B*(1-fy);e[i]+=r*w;e[i+1]+=g*w;e[i+2]+=b*w;
+ i+=W*4;w=B*fy;e[i]+=r*w;e[i+1]+=g*w;e[i+2]+=b*w;
+ i-=4;w=A*fy;e[i]+=r*w;e[i+1]+=g*w;e[i+2]+=b*w
+}
+function paint(data,t){
+ const {history,wind:ws,dir,flow,noise,air,temp,humid}=data;
+ energy.fill(0);
+ brightness=clamp((scale/325)**1.55,.18,2.2);
+ maskStrength=visitor.near;ink=0;
+ for(let i=0;i<seeds.length;i+=8){
+   let x=seeds[i],y=seeds[i+1],z=seeds[i+2];
+   dot(x+.05*sin(t*.19+z),y,z+.026*sin(t*.16+4*x),.29,.51,.65,.14*seeds[i+3]**4)
+ }
+ const breathe=sin(.7*t);
+ if(layers.archive){
+  ink=3.7+visitor.voice*14;
+  for(let i=0;i<strata.length;i+=8){
+   const k=strata[i+3],val=history[k];if(val===null)continue;
+   let x=strata[i],y=strata[i+1],z=strata[i+2],g=strata[i+4],s=strata[i+7];
+   let thickness=.007+.048*val;
+   z+=thickness*g+.011*sin(4*x+.23*t+k*.4);
+   z-=visitor.voice*.036*(k+1);
+   let l=(.125+.62*val)*(.55+.45*cos(7*x+k*.68)**2)*(.34+.66*strata[i+5]);
+   let streak=abs(s)<.055;
+   dot(x,y+.041*s,z,.98,.30+.22*streak,.115+.28*k/6,l*(streak?2.8:.76)*(1-k*.086))
+  }
+ }
+ ink=-.55-visitor.voice*1.9;
+ if(layers.cloth){
+  for(let a=weave,i=0;i<a.length;i+=8){
+   let l=(.083+.105*a[i+4])*(1+.55*a[i+3])*a[i+5];
+   dot(a[i],a[i+1],a[i+2]+.008*breathe,.65,.78,.78,l)
+  }
+  for(let a=towers,i=0;i<a.length;i+=8){
+   let x=a[i],y=a[i+1],v=a[i+4],h=a[i+3],col=a[i+6];
+   let w=.5+.5*sin(t*.6-4.3*x+y*12);
+   let z=a[i+2]+v*h*(.86+.24*w);
+   dot(x+.018*v*sin(7*y+x*6),y,z,.68+.31*col,.51+.25*w,.44+.34*(1-col),(.04+.33*a[i+5]**3)*(.58+h)*(v>.95?2.55:1))
+  }
+ }
+ if(layers.coast){
+  for(let a=coast,i=0;i<a.length;i+=8){
+   const x=a[i],band=a[i+6],d=a[i+2],w=.5+.5*cos(54*d+5*x-1.07*t+1.3*sin(x*12));
+   let y=a[i+1]-d+.026*sin(x*7+t*.41)*band+.018*a[i+4],z=ground(x,a[i+1])+.026*w+.012*a[i+5];
+   dot(x,y,z,.205,.85,1,(.034+.24*w**3)*(1-band*.87))
+  }
+ }
+ for(let a of strips){
+  const kind=a[6],water=kind>=3,main=kind===2;
+  if(water&&!layers.coast||!water&&(!layers.roads||flow===null))continue;
+  for(let i=0;i<a.length;i+=8){
+   let u=a[i+3],lane=a[i+4],x=a[i],y=a[i+1],z=a[i+2];
+   if(water){
+    dot(x,y,z,.27,.86,1,.12+.37*pow(.5+.5*cos(21*u+t*.72),3));continue
+   }
+   let pulse=frac(u*(main?12:5)-lane*t*(.42+.34*flow)+lane*.13);
+   let q=.056+.23*flow+(pulse<.09+.23*flow?1.27*flow*(1-pulse)*(.6+a[i+5]):0);
+   dot(x,y,z+.008*sin(18*u+t),1,lane>0?.245:.6,lane>0?.073:.24,q*(main?1:.74))
+  }
+ }
+ if(layers.sound&&noise!==null){
+  for(let a=sound,i=0;i<a.length;i+=8){
+   let k=a[i],phi=a[i+1],v=frac(a[i+2]+t*(.084+.058*noise)+k*.31);
+   let w=sin(phi*9+2.7*t+v*10)*sin(3*phi+v*7+t);
+   let d=(.057+.322*v)*(1+.15*noise*w),x=knots[k][0]+d*cos(phi),y=knots[k][1]+.74*d*sin(phi);
+   let z=.114+.38*noise*(1-v)+(.031+.14*noise)*w*(1-v)+.007*a[i+4];
+   dot(x,y,z,.64,.27+.22*v,1,(.035+.53*noise**1.6)*(1-v)**1.32*(.28+a[i+3]))
+  }
+ }
+ if(layers.air&&air!==null){
+  const drift=ws===null||dir===null?0:ws;
+  for(let a=smog,i=0;i<a.length;i+=8){
+   let k=a[i],u=a[i+1],v=a[i+2],r=a[i+3],h=a[i+4],j=a[i+5];
+   if(a[i+7]>air*.98+.02)continue;
+   let path=u+t*(.09+.11*drift)+v*4.2;
+   const px=[-.78,-.17,.37,.87][k],py=[-.084,.19,.25,.12][k];
+   let d=.06+.35*v+.092*r;
+   let x=px+d*cos(path)+.14*h+.15*v*drift;
+   let y=py+.57*d*sin(path)+.16*r+.21*v*drift;
+   let z=.06+v*(.28+.27*air)+.15*sin(4*path+v*11+k)*v+.11*h+.15*j+.082*cos(x*9-y*4+t*.27);
+   const spark=a[i+6]>.932;
+   dot(x,y,z,1,spark?.68:.16+.12*v,spark?.24:.15+.22*v,(spark?.89:.154)*(.51+1.15*air)*(1-.54*v))
+  }
+ }
+ if(layers.coast&&ws!==null&&dir!==null){
+  const rate=t*(.19+.32*ws),bias=cos(dir),loft=.58+.63*ws;
+  for(let a=wind,i=0;i<a.length;i+=8){
+   let u=a[i],v=a[i+1],k=a[i+2],s=a[i+3],j=a[i+4];
+   let f=sin(Math.PI*u),h=cos(k*4.1),wave=sin(6.28*u-rate*.46+1.83*k);
+   const q=TAU*(1.1*u+.08*wave)+k*.73+.66*v;
+   let x=-1.43+.55*k+.56*u+.195*sin(q)+.52*v+.067*s-.32*bias*u;
+   let y=-.84+1.47*u+.26*v*cos(q)+.11*h+.07*s+.18*bias*u;
+   let z=.036+( .66+.16*h+.21*wave+.31*v*sin(q*1.33)+.093*cos(q*2+.64*rate)+.18*j)*f*loft+.05*sin(x*4+u*6);
+   z+=.12*sin(v*12+u*11-rate*.56+k)*f*f;
+   const highlight=pow(.5+.5*cos(v*25+q*1.13-rate*.36),6);
+   const pulse=pow(.5+.5*sin(14*u-rate*2+v*5+k),4);
+   const alpha=(.067+.25*highlight+.171*pulse+.063*a[i+5])*(1-abs(v)*1.44)*f*(.55+.85*ws);
+   dot(x,y,z,.12+.4*highlight+.22*(temp??0),.81+.17*highlight,1-.16*highlight,alpha*(.7+.65*(humid??0)))
+  }
+ }
+}
+let rgb,tone;
+function buffers(){
+ energy=new Float32Array(W*H*4);rgb=new Uint8Array(energy.length);
+ tone=Uint8Array.from({length:4096},(_,i)=>Math.round(255*(1-exp(-i/470))));
+}
+function expose(){
+ for(let i=0;i<energy.length;i+=4){
+  rgb[i]=tone[min(4095,energy[i]*512|0)];rgb[i+1]=tone[min(4095,energy[i+1]*512|0)];rgb[i+2]=tone[min(4095,energy[i+2]*512|0)];rgb[i+3]=255
+ }
+}
+const vert=`#version 300 es
+out vec2 uv;
+void main(){vec2 pos=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(pos.x,1.-pos.y);gl_Position=vec4(pos*2.-1.,0.,1.);}`;
+const frag=`#version 300 es
+precision highp float;
+in vec2 uv;
+uniform sampler2D film;
+out vec4 color;
+void main(){
+ vec3 base=textureLod(film,uv,0.).rgb;
+ vec3 glow=textureLod(film,uv,1.8).rgb*.55+textureLod(film,uv,3.6).rgb*.74+textureLod(film,uv,5.65).rgb*.51;
+ vec3 c=base+glow;
+ vec3 bg=vec3(.008,.014,.029)+vec3(.012,.019,.026)*max(0.,1.-2.1*length(uv-.5));
+ color=vec4(bg+1.-exp(-1.18*c),1.);
+}`;
+function canvasFilm(canvas){
+ const ctx=canvas.getContext('2d',{alpha:false});
+ const sub=document.createElement('canvas'),base=sub.getContext('2d');
+ let tex=null;
+ return ()=>{
+  if(!tex||tex.width!==W||tex.height!==H){tex=ctx.createImageData(W,H);sub.width=W;sub.height=H}
+  tex.data.set(rgb);base.putImageData(tex,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#010204';ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1;ctx.drawImage(sub,0,0);
+  for(let [s,a] of [[4,.43],[14,.53],[38,.4]]){
+   let w=Math.round(W/s),h=Math.round(H/s);
+   base.drawImage(canvas,0,0,w,h);ctx.globalAlpha=a;ctx.drawImage(sub,0,0,w,h,0,0,W,H)
+  }
+  ctx.globalAlpha=1
+ }
+}
+// Fast path. The geometry and indices are cached. Only time, the view,
+// and one small frame of mapped values change between successive draws.
+const particleVS=`#version 300 es
+precision highp float;
+layout(location=0) in vec4 a;
+layout(location=1) in vec4 b;
+uniform vec4 frame; // screen width, height, projection scale, elapsed
+uniform vec4 rot;
+uniform vec4 human;
+uniform vec4 weather;
+uniform vec4 city;
+uniform float past[6];
+uniform highp int family;
+out vec3 radiance;
+out float falloff;
+out vec3 pos;
+float sq(float x){return x*x;}
+float ground(float x,float y){
+ return .035*sin(6.*x+4.*y)+.036*sin(13.*y-4.*x)+.062*exp(-sq(x+.12)/.26)+.019*cos(x*15.+y*6.);
+}
+void main(){
+ float t=frame.w;
+ float speed=weather.x,dir=weather.y,temp=weather.z,humidity=weather.w;
+ float traffic=city.x,noise=city.y,pm=city.z;
+ float x=a.x,y=a.y,z=a.z;
+ vec3 c=vec3(0.);float q=0.,size=1.83,ink=-.7-2.3*human.w;
+ if(family==0){
+  x+=.05*sin(t*.19+z);z+=.026*sin(t*.16+4.*a.x);
+  c=vec3(.34,.64,.9);q=.2*sq(sq(a.w));size=1.5+b.y;ink=0.;
+ }else if(family==1){
+  int k=int(a.w);
+  float age=a.w,val=past[k];
+  float f=b.y,g=b.x,s=b.w;
+  float thick=.006+.036*val;
+  z+=thick*g+.011*sin(4.*x+.23*t+age*.4);
+  z-=human.w*.033*(age+1.);
+  y+=.03*s;
+  float stripe=1.-smoothstep(.0,.15,abs(g));
+  float l=(.145+.73*val)*(.62+.38*sq(cos(7.*x+age*.68)))*(.26+.74*f);
+  c=mix(vec3(1.,.35,.085),vec3(.77,.23,.40),age*.18)+vec3(.0,.19,.13)*stripe;
+  q=val<0.?0.:l*(.66+1.95*stripe)*(1.-age*.08);
+  size=1.65+.66*b.z;ink=3.8+9.*human.w;
+ }else if(family==2){
+  z+=.008*sin(.7*t);c=vec3(.52,.79,.90);
+  q=(.069+.104*b.x)*(1.+.55*a.w)*b.y;
+ }else if(family==3){
+  float v=b.x,h=a.w,col=b.z;
+  float w=.5+.5*sin(t*.6-4.3*x+y*12.);
+  z+=v*h*(.94+.43*w);
+  x+=.026*v*sin(7.*y+x*6.);
+  c=mix(vec3(.33,.72,.89),vec3(1.,.88,.6),col*w+.23);
+  q=(.055+.33*pow(b.y,3.))*(.75+h)*(v>.93?5.75:1.6);size=1.52;
+ }else if(family==4){
+  float u=a.w,lane=b.x;
+  if(b.z>=3.){
+   c=vec3(.21,.83,1.);
+   q=.123+.42*pow(.5+.5*cos(21.*u+t*.72),3.);
+  }else{
+   float pulse=fract(u*(b.z==2.?13.:5.)-lane*t*(.42+.34*traffic)+lane*.13);
+   float stream=pow(1.-pulse,15.-8.*traffic);
+   q=(.052+.16*traffic+3.7*traffic*stream*(.65+b.y))*(b.z==2.?1.:.84);
+   c=lane>0.?vec3(1.,.168,.026):vec3(1.,.60,.18);
+   z+=.012*sin(18.*u+t)+.07*stream*traffic;
+   size=1.81+1.8*stream;
+  }
+ }else if(family==5){
+  float band=b.z,d=a.z,w=.5+.5*cos(54.*d+5.*x-1.07*t+1.3*sin(x*12.));
+  y-=d-.026*sin(x*7.+t*.41)*band-.018*b.x;z=ground(x,a.y)+.026*w+.012*b.y;
+  c=vec3(.09,.62,1.);q=(.049+.37*w*w*w)*(1.-band*.79);
+ }else if(family==6){
+  float k=a.x,phi=a.y,v=fract(a.z+t*(.084+.058*noise)+k*.31);
+  float w=sin(phi*9.+2.7*t+v*10.)*sin(3.*phi+v*7.+t);
+  float d=(.044+.337*v)*(1.+.15*noise*w);
+  vec2 knot=k==0.?vec2(-.17,.31):(k==1.?vec2(-.78,-.061):vec2(.44,.344));
+  x=knot.x+d*cos(phi);y=knot.y+.74*d*sin(phi);
+  z=.114+.5*noise*(1.-v)+(.031+.145*noise)*w*(1.-v)+.004*b.x;
+  c=vec3(.62,.24+.19*v,1.);
+  q=(.05+.86*pow(noise,1.6))*pow(1.-v,1.22)*(.34+a.w);size=1.48;
+ }else if(family==7){
+  float k=a.x,u=a.y,v=a.z,r=a.w,h=b.x,j=b.y;
+  float path=u+t*(.09+.11*speed)+v*4.2;
+  float px=k==0.?-.78:k==1.?-.17:k==2.?.37:.87;
+  float py=k==0.?-.084:k==1.?.19:k==2.?.25:.12;
+  float d=.06+.31*v+.082*r;
+  float swirl=t*.37+v*6.28+k*1.71+.27*speed;
+  x=px+d*cos(path)+.14*h+.12*v*speed-.13*v*cos(dir);
+  y=py+.57*d*sin(path)+.16*r+.21*v*speed;
+  z=.06+v*(.28+.32*pm)+.15*sin(4.*path+v*11.+k)*v+.11*h+.15*j+.082*cos(x*9.-y*4.+t*.27);
+  float hot=step(.945,b.z);
+  c=mix(vec3(1.,.085+.12*v,.097+.18*v),vec3(1.,.66,.26),hot);
+  q=(.26+.83*hot)*(.25+1.22*pm)*(1.-.48*v)*smoothstep(b.w-.025,b.w+.025,pm);
+  size=3.9+2.4*b.z-3.1*hot;
+ }else if(family==8||family==11){
+  float u=a.x,v=a.y,k=a.z,s=a.w,j=b.x;
+  float rate=t*(.19+.32*speed),bias=cos(dir),loft=.56+.59*speed;
+  float f=sin(3.141592*u),h=cos(k*4.1),wave=sin(6.28*u-rate*.46+1.83*k);
+  float phase=6.283185*(1.1*u+.08*wave)+k*.73+.66*v;
+  x=-1.43+.55*k+.56*u+.195*sin(phase)+.52*v+.067*s-.32*bias*u;
+  y=-.84+1.47*u+.26*v*cos(phase)+.11*h+.07*s+.18*bias*u;
+  z=.036+(.66+.16*h+.21*wave+.31*v*sin(phase*1.33)+.093*cos(phase*2.+.64*rate)+.18*j)*f*loft+.05*sin(x*4.+u*6.);
+  z+=.12*sin(v*12.+u*11.-rate*.56+k)*f*f;
+  float hi=pow(.5+.5*cos(v*25.+phase*1.13-rate*.36),6.);
+  float pulse=pow(.5+.5*sin(14.*u-rate*2.+v*5.+k),4.);
+  q=(.038+.24*hi+.15*pulse+.05*b.y)*(1.-abs(v)*1.44)*f*(.46+.94*speed)*(.8+.68*humidity);
+  c=vec3(.069+.26*hi+.17*temp,.84+.12*hi,1.-.17*hi);
+  if(b.w<0.){c=mix(c,vec3(.67,1.,.89),hi);q*=1.08;size=1.42;}
+  else size=2.9;
+  if(family==11){q=f*(1.-abs(v)*1.9)*(.25+.72*speed);c=mix(vec3(.03,.41,.57),vec3(.63,.98,.74),pulse*.68);size=2.;}
+ }else if(family==9){
+  // Countercurrent. Fine strands lift, wrap, and fray in the wake of a junction.
+  float k=a.x,u=a.y,v=a.z,bias=cos(dir);
+  float h=sin(3.14159*u),phase=u*8.+v*.81+t*(.29+.37*speed)+k*2.;
+  float sweep=.15+.12*sin(5.*u+.28*t+k);
+  x=(k==0.?-.86:.25)+u*.68+.23*sin(phase)*h+.16*v-.2*bias*u;
+  y=.31-u*.48+sweep*cos(phase)+v*.09;
+  z=.14+h*(.33+.28*pm+.18*sin(phase)+v*.19)+.024*a.w;
+  c=mix(vec3(1.,.16,.06),vec3(1.,.7,.22),.5+.5*cos(v*17.+phase));
+  q=.57*pm*h*(.7+.55*cos(17.*v+phase))*(1.-abs(v)*1.57);size=1.64;
+ }else if(family==10){
+  float u=a.x,band=a.y,f=sin(3.14159*u),val=past[int(band)];
+  x=u*3.04-1.54;
+  y=mix(.025,.49+.066*sin(4.*x),.53+.47*pow(f,.55))+.017*a.z;
+  z=ground(x,y)*.68-.077-(.05+.067*pow(f,.55))*(band+.17)+.034*sin(8.*x+band*.53)+.011*sin(19.*x+band*.73);
+  z+=.011*sin(4.*x+.23*t+band*.4)+a.z*.007-human.w*.033*(band+1.);
+  c=mix(vec3(1.,.65,.33),vec3(.9,.19,.14),band*.19);q=val<0.?0.:(.09+.35*val)*f*(.5+.5*sin(13.*x+band));size=1.48;ink=3.8+9.*human.w;
+ }
+ float u=x*rot.x+y*rot.y,v=y*rot.x-x*rot.y,depth=v*rot.z+z*rot.w;
+ vec2 plane=vec2(u,v*rot.w-z*rot.z)/(1.-.095*depth);
+ vec2 screen=vec2(.5,.522)+plane*frame.z/frame.xy;
+ float rr=length((screen-human.xy)*frame.xy)/frame.z;
+ float hot=sq(max(0.,1.-.63*sq(rr/(.38+.18*human.w))))*human.z;
+ q*=max(.034,1.+hot*ink);
+ if(ink>0.)c+=vec3(0.,.21,.47)*hot;
+ float measure=clamp(frame.z/325.,.49,1.8);
+ size*=clamp(measure,.79,1.24);
+ pos=vec3(u,v*rot.w-z*rot.z,depth);
+ gl_Position=vec4(2.*screen-1.,0.,1.);
+ gl_PointSize=max(1.47,size);
+ falloff=3.5;
+ radiance=family==11?c*q:c*q*pow(measure,1.63)*(1.+.19*depth)*4.1/(gl_PointSize*gl_PointSize);
+}`;
+const particleFS=`#version 300 es
+precision highp float;
+in vec3 radiance;
+in float falloff;
+in vec3 pos;
+uniform highp int family;
+out vec4 color;
+void main(){
+ if(family==11){
+  vec3 n=normalize(cross(dFdx(pos),dFdy(pos)));
+  float rim=pow(1.-abs(n.z),3.);
+  float spec=pow(abs(dot(n,normalize(vec3(-.52,.65,.47)))),19.);
+  color=vec4(radiance*(.057+.82*rim+.38*spec),1.);return;
+ }
+ vec2 p=2.*gl_PointCoord-1.;
+ color=vec4(radiance*exp(-falloff*dot(p,p)),1.);
+}`;
+function partList(){
+ const line=cloud(46000,(i,n)=>[(i%460)/460,(floor(i/460)%20)/20-.48,floor(i/9200),0,0,rnd(),0,-1]);
+ const wake=cloud(34560,(i,n)=>[floor(i/17280),i%360/360,(floor(i/360)%48)/48-.5,normal()*.3,rnd(),0,0,0]);
+ const glints=cloud(18000,i=>[i%1000/1000,floor(i/3000),floor(i/1000)%3-1,0,0,0,0,0]);
+ const sheets=cloud(5*38*144*6,(i,n)=>{
+  const j=floor(i/6),k=floor(j/(38*144)),u=j%144,v=floor(j/144)%38,r=i%6;
+  return [(u+[0,1,1,1,0,0][r])/144,(v+[0,0,1,1,1,0][r])/38-.5,k,0,0,0,0,0]
+ });
+ return [[sheets,11,'coast'],[seeds,0,''],[strata,1,'archive'],[weave,2,'cloth'],[towers,3,'cloth'],...strips.map(s=>[s,4,s[6]>=3?'coast':'roads']),[coast,5,'coast'],[sound,6,'sound'],[smog,7,'air'],[wind,8,'coast'],[line,8,'coast'],[wake,9,'air'],[glints,10,'archive']]
+}
+function gpu(gl){
+ function shader(v,f){
+  let p=gl.createProgram();
+  for(let [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
+   let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(p,s);gl.deleteShader(s)
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p
+ }
+ const pg=shader(particleVS,particleFS),post=shader(vert,frag);
+ let loc={};for(let k of ['family','frame','rot','weather','city','human','past[0]'])loc[k]=gl.getUniformLocation(pg,k);
+ let parts=partList().map(([data,id,key])=>{
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16)}
+  return [vao,id,key,data.length/8]
+ });
+ gl.bindVertexArray(null);
+ const fb=gl.createFramebuffer(),tex=gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+ gl.blendFunc(gl.ONE,gl.ONE);let w,h;
+ return (data,t)=>{
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  if(w!==W||h!==H){
+   w=W;h=H;gl.viewport(0,0,w,h);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer');
+  }
+  gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(pg);gl.enable(gl.BLEND);
+  gl.uniform4f(loc.frame,W,H,scale,t);gl.uniform4f(loc.rot,ct,st,cp,sp);
+  gl.uniform4f(loc.human,visitor.x,visitor.y,visitor.near,visitor.voice);
+  gl.uniform4f(loc.weather,data.wind??0,data.dir??0,data.temp??0,data.humid??0);
+  gl.uniform4f(loc.city,data.flow??0,data.noise??0,data.air??0,1);
+  gl.uniform1fv(loc['past[0]'],new Float32Array(data.history.map(x=>x??-1)));
+  for(let [vao,id,key,n] of parts){
+   if(key&&!layers[key]||key==='roads'&&data.flow===null||key==='sound'&&data.noise===null||key==='air'&&data.air===null)continue;
+   if([8,11].includes(id)&&(data.wind===null||data.dir===null))continue;
+   gl.uniform1i(loc.family,id);gl.bindVertexArray(vao);gl.drawArrays(id===11?gl.TRIANGLES:gl.POINTS,0,n)
+  }
+  gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.generateMipmap(gl.TEXTURE_2D);gl.disable(gl.BLEND);gl.useProgram(post);gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+}
+function basic(canvas){
+ const output=canvasFilm(canvas);
+ return (data,t)=>{if(!energy||energy.length!==W*H*4)buffers();paint(data,t);expose();output()}
+}
+const $=id=>document.getElementById(id),canvas=$('scene'),stage=$('stage'),body=document.body;
+const icons=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'" /></svg>';
+const tag=(el,b)=>el.setAttribute('aria-pressed',String(b));
+let width,height,gpuOn,render,dirty=true,studio=false,art=false,mark=false,cut=false,old=0,timer=0,drag=null,gl,focused=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)clock.play=false;
+const legend=[
+ ['מארג עירוני','חצרות וסיבי אור מתרוממים','#bddfe3'],
+ ['ים ורוח','החוף, הירקון וקפלי בריזה','#63e4ed'],
+ ['תחבורה','פעימות בשני כיווני הנסיעה','#ff975a'],
+ ['חלקיקים','ערפל ושובל מסתחרר','#ff6e55'],
+ ['רעש עירוני','טבעות רטט מעל צמתים','#cb97f9'],
+ ['זיכרון','שש שעות מתחת לפני העיר','#dba675']
+];
+const layerUI=legend.map(([name,desc,color],i)=>{
+ let k=layerKeys[i],btn=document.createElement('button');btn.className='layer';btn.style.setProperty('--d',color);
+ btn.innerHTML='<span class="dot"></span><div>'+name+'<small>'+desc+'</small></div><em>מוצג</em>';
+ const update=()=>{tag(btn,layers[k]);btn.querySelector('em').textContent=layers[k]?'מוצג':'מוסתר';dirty=true};
+ btn.onclick=()=>{layers[k]=!layers[k];update()};
+ $('layerlist').append(btn);update();return update
+});
+$('all').onclick=()=>layerKeys.forEach((k,i)=>{layers[k]=true;layerUI[i]()});
+const clockText=m=>String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const values=['חלקיקים עדינים PM2.5','תנועה בשעה','רעש','מהירות הרוח','כיוון הרוח','טמפרטורה','לחות יחסית'];
+$('values').innerHTML='<h3 style="color:var(--amber)">ערכים מדומים</h3>';
+const valueNodes=values.map(name=>{
+ let d=document.createElement('div');d.className='row';d.innerHTML='<span>'+name+'</span><code></code>';$('values').append(d);return d.querySelector('code')
+});
+const historyNodes=Array.from({length:6},()=>{let e=document.createElement('span');$('past').append(e);return e});
+const pins=anchors.map(([x,y,name])=>{
+ let el=document.createElement('span');el.textContent=name;$('landmarks').append(el);return el
+});
+function pin(){
+ for(let i=0;i<pins.length;i++){
+  let [x,y]=anchors[i],[u,v]=projection(x,y,ground(x,y)+.03);
+  pins[i].style.left=100*u/W+'%';pins[i].style.top='calc('+100*v/H+'% - 23px)'
+ }
+}
+function sync(){
+ const minute=floor(clock.hour*60+.0000001)%1440;
+ $('clock').textContent=clockText(minute);$('time').value=minute;$('time').style.setProperty('--p',(minute/1439)*100+'%');
+ $('time').setAttribute('aria-valuetext',clockText(minute));
+ $('day').textContent=!clock.play?'השהיה':!clock.auto?'שעה קבועה':minute<300?'לפנות בוקר':minute<600?'בוקר':minute<960?'צהריים':minute<1200?'ערב':'לילה';
+}
+function updatePanel(data){
+ Object.keys(schema).forEach((k,i)=>{
+  const rec=data.records[k];
+  valueNodes[i].textContent=rec?rec.value.toFixed(['pm','speed','temperature'].includes(k)?1:0)+' '+rec.unit:'חסר'
+ });
+ historyNodes.forEach((el,i)=>{
+  const n=data.history[5-i],m=(floor(clock.hour*60+.0000001)+1440-(6-i)*60)%1440;
+  el.style.height=n===null?'0px':(n*100)+'%';el.title=clockText(m)+' · '+(n===null?'חסר':(n*65).toFixed(1)+' µg/m³')
+ })
+}
+function updateControls(){
+ $('play').innerHTML=icons(clock.play?'M9 6v12m6-12v12':'M8 5v14l11-7Z');
+ $('play').title=clock.play?'השהיית התנועה · רווח':'המשך תנועה · רווח';
+ $('play').setAttribute('aria-label',$('play').title);
+ tag($('auto'),clock.auto);tag($('marks'),mark);tag($('cut'),cut);tag($('open'),studio);
+ $('landmarks').hidden=!mark;
+ dirty=true;sync()
+}
+function go(m){
+ clock.hour=clamp(m,0,1439)/60;clock.auto=false;updateControls()
+}
+for(let m of [0,120,240,360,480,600,720,840,960,1080,1200,1320,1439]){
+ const b=document.createElement('button');b.textContent=clockText(m);b.onclick=()=>go(m);$('ticks').append(b)
+}
+$('time').oninput=e=>go(Number(e.target.value));
+$('play').onclick=()=>{clock.play=!clock.play;updateControls()};
+$('auto').onclick=()=>{clock.auto=!clock.auto;if(clock.auto)clock.play=true;updateControls()};
+$('marks').onclick=()=>{mark=!mark;updateControls()};
+$('cut').onclick=()=>{
+ cut=!cut;if(cut){camera.yaw=.075;camera.tilt=.29;camera.zoom=.97}
+ else home();updateControls()
+};
+function home(){camera.yaw=.39;camera.tilt=.715;camera.zoom=1;cut=false;updateControls()}
+$('home').onclick=home;
+function resize(){
+ let w=max(2,stage.clientWidth),h=max(2,stage.clientHeight),r=min(devicePixelRatio||1,1.7,sqrt((gpuOn?1840000:825000)/(w*h)));
+ width=canvas.width=max(2,Math.round(w*r));height=canvas.height=max(2,Math.round(h*r));dirty=true
+}
+function openStudio(show){studio=show;body.classList.toggle('studio',studio);$('aside').hidden=!studio;resize();updateControls()}
+$('open').onclick=()=>openStudio(!studio);$('close').onclick=()=>openStudio(false);
+function about(scroll){
+ $('about').showModal();$('guide').open=!scroll;
+ $('about').scrollTop=scroll?$('research').offsetTop-12:0
+}
+$('info').onclick=()=>about(false);$('sites').onclick=()=>about(true);$('done').onclick=()=>$('about').close();
+$('about').addEventListener('close',()=>{dirty=true;old=0});
+function wake(){
+ body.classList.remove('still');clearTimeout(timer);
+ if(art)timer=setTimeout(()=>body.classList.add('still'),2600)
+}
+function exhibit(b){
+ art=b;openStudio(false);body.classList.toggle('art',b);wake();resize();canvas.focus({preventScroll:true})
+}
+function fullscreen(){
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>exhibit(true))
+}
+$('show').onclick=()=>{exhibit(true);if(!document.fullscreenElement)fullscreen()};
+$('return').onclick=()=>{exhibit(false);if(document.fullscreenElement)fullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&art)exhibit(false);resize()});
+window.addEventListener('resize',resize);
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);
+function touch(e){
+ const r=stage.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]
+}
+canvas.onpointerdown=e=>{
+ if(drag)return;
+ const [x,y]=touch(e);canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:camera.yaw,tilt:camera.tilt,moved:false};
+ sense(x,y,true,true);wake();dirty=true
+};
+canvas.onpointermove=e=>{
+ let [x,y]=touch(e);
+ if(drag&&drag.id===e.pointerId){
+  let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(dx*dx+dy*dy>22)drag.moved=true;
+  if(drag.moved){camera.yaw=drag.yaw+dx*.007;camera.tilt=clamp(drag.tilt+dy*.006,-.12,1.48)}
+ }
+ sense(x,y,!drag?.moved,!!drag&&!drag.moved);dirty=true
+};
+function end(e){if(drag?.id!==e.pointerId)return;drag=null;sense(visitor.x,visitor.y,false,false);dirty=true}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end;
+canvas.onpointerleave=()=>{if(!drag)sense(visitor.x,visitor.y,false,false)};
+canvas.onwheel=e=>{e.preventDefault();camera.zoom=clamp(camera.zoom*exp(-e.deltaY*.001),.54,2);dirty=true};
+window.addEventListener('pointermove',wake);
+window.addEventListener('blur',()=>{drag=null;sense(visitor.x,visitor.y,false,false);dirty=true});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||$('about').open)return;
+ if(e.target.tagName==='INPUT'&&e.code.startsWith('Arrow'))return;
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
+ switch(e.code){
+ case 'KeyH':exhibit(!art);break;
+ case 'KeyR':home();break;
+ case 'KeyN':if(!art)$('marks').click();break;
+ case 'KeyT':$('auto').click();break;
+ case 'KeyL':if(art)exhibit(false);openStudio(!studio);break;
+ case 'KeyF':fullscreen();break;
+ case 'KeyM':$('cut').click();break;
+ case 'Space':$('play').click();break;
+ case 'ArrowLeft':camera.yaw-=.09;break;
+ case 'ArrowRight':camera.yaw+=.09;break;
+ case 'ArrowUp':camera.tilt=clamp(camera.tilt+.08,-.12,1.48);break;
+ case 'ArrowDown':camera.tilt=clamp(camera.tilt-.08,-.12,1.48);break;
+ case 'Equal':camera.zoom=clamp(camera.zoom+.12,.54,2);break;
+ case 'Minus':camera.zoom=clamp(camera.zoom-.12,.54,2);break;
+ case 'Escape':if(art)exhibit(false);else openStudio(false);break;
+ default:return
+ }
+ dirty=true;e.preventDefault()
+});
+for(let b of document.querySelectorAll('button[title]'))b.setAttribute('aria-label',b.title);
+function init(){
+ try{
+  gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false});
+  if(!gl)throw Error('WebGL2');
+  render=gpu(gl);gpuOn=true;
+ }catch(err){
+  if(gl)console.warn(err);gpuOn=false;
+  if(gl){
+   const alt=document.createElement('canvas');render=basic(alt);let present=render;
+   alt.setAttribute('aria-hidden','true');alt.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';canvas.after(alt);
+   render=(d,t)=>{if(alt.width!==W||alt.height!==H){alt.width=W;alt.height=H}present(d,t)}
+  }else render=basic(canvas)
+ }
+ $('quality').textContent=gpuOn?'WebGL 2 · עיבוד מקומי · ללא רשת':'תצוגה קלה ללא WebGL 2 · פחות פרטים ותנועה איטית יותר';
+ resize();updateControls()
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();render=null;$('loading').hidden=false;$('loading').textContent='ממתינים לחזרת התצוגה הגרפית'});
+canvas.addEventListener('webglcontextrestored',()=>init());
+function step(ms){
+ requestAnimationFrame(step);
+ if(!render||document.hidden||$('about').open)return;
+ if(ms-old<(gpuOn?31:60)&&!dirty)return;
+ const dt=min(.2,max(.001,(ms-old)*.001));old=ms;
+ if(clock.play){
+  clock.t+=dt;
+  if(clock.auto)clock.hour=frac((clock.hour+dt*24/180)/24)*24;
+  dirty=true
+ }
+ const wantNear=(visitor.aim||cut)?1:0,wantVoice=(visitor.hold||cut)?1:0;
+ if(cut&&!visitor.aim){visitor.x=.5;visitor.y=.525}
+ if(abs(wantNear-visitor.near)+abs(wantVoice-visitor.voice)>.001){
+  visitor.near=lerp(visitor.near,wantNear,1-exp(-dt*7));
+  visitor.voice=lerp(visitor.voice,wantVoice,1-exp(-dt*3.4));dirty=true
+ }
+ if(!dirty)return;
+ const d=mapFrame(demo,clock.hour);locate(width,height);
+ render(d,clock.t);if(mark)pin();
+ sync();if(studio)updatePanel(d);$('loading').hidden=true;dirty=false
+}
+init();requestAnimationFrame(step);
+setTimeout(()=>document.querySelector('.hint').classList.add('fade'),11500);
+})();
+</script></body></html>
