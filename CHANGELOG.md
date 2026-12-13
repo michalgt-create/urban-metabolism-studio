@@ -10,3 +10,8 @@ Add Measured City, the four Living Matter studies and Beyond the Visible. Preser
 - Preserve [EXP 01 / V001](./experiments/exp01/v001/index.html) as the archived first material experiment.
 - Record [EXP 04 / V001](./experiments/exp04/v001/index.html) as the current prototype, pending artistic review.
 - Reserve EXP 02 and EXP 03 for concepts only.
+
+## 2026-12-13 · EXP 05 V004 · Approved
+
+- Add [The Living Filament](experiments/exp05/v004/), [Hebrew documentation](experiments/exp05/v004/Review_HE.html) and original browser captures.
+- The public artwork differs from the approved private file by one byte in the visible edition number. The nine earlier editions remain intact.
