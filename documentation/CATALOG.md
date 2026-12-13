@@ -73,3 +73,13 @@ Four material identities under changing conditions. Remove color and look for th
 On 2 June 2023, the coastal wind shifts between noon and 15:00. The daily particle value stays the same.
 
 בין הצהריים לשלוש ב־2 ביוני 2023 רוח החוף שינתה כיוון. ערך החלקיקים היומי נותר קבוע.
+
+## EXP 05 · V004 · The Living Filament
+
+13 December 2026 · Approved · [Open](../experiments/exp05/v004/) · [תיעוד בעברית](../experiments/exp05/v004/Review_HE.html) · [JPEG](../previews/exp05-v004.jpg) · [Parent V003](../experiments/exp05/v003/)
+
+A single thread marks distance. Where a local history is available, a ring records the time spent looking.
+
+הסיב מסמן את המרחק מהעיר. במוקדים שיש בהם עבר מתועד, טבעת מציינת את משך השהייה.
+
+[לפני](../experiments/exp05/v004/before.jpg) · [אחרי](../experiments/exp05/v004/after.jpg) · [שהייה](../experiments/exp05/v004/timer.jpg) · [השוואה](../experiments/exp05/v004/paired.jpg)
