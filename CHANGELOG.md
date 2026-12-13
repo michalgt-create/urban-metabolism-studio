@@ -1,5 +1,9 @@
 # Version history
 
+## 2026-12-13 · EXP 05
+
+Add Measured City, the four Living Matter studies and Beyond the Visible. Preserve all EXP 01 and EXP 04 files and addresses. Add source credits and bilingual navigation.
+
 ## 2026-12-12 · Initial research collection
 
 - Prepare the bilingual gallery, versioned pages and browser stills for two simulation studies.

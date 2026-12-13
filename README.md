@@ -5,7 +5,7 @@ An interactive design research archive exploring urban metabolism through genera
 
 [Gallery](./index.html) · [Bilingual catalogue](./documentation/CATALOG.md) · [Version log](./CHANGELOG.md)
 
-The current prototype and the archived study both use simulation only. Each work runs in a standalone HTML document. The gallery uses relative URLs, system fonts and unedited browser stills. No installation, build, keys, microphone, camera or external data service is required.
+EXP 01 and EXP 04 use simulated signals. EXP 05 includes dated observations, documented survey profiles and labelled calibration. V003 supports optional camera input on consent. Each work runs in a standalone HTML document. The gallery uses relative URLs, system fonts and unedited browser stills. No installation, build, keys, microphone, camera or external data service is required.
 
 ### Publication workflow
 
