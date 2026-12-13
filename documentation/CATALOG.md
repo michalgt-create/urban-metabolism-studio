@@ -1,10 +1,10 @@
 # Urban Metabolism · Miro catalogue
 
-Both images are unedited browser screenshots in exhibition mode, 1363 × 936 px. Both works use simulated inputs exclusively.
+The first two images are unedited browser screenshots in exhibition mode, 1363 × 936 px. The first two entries use simulated inputs exclusively.
 
 ## EXP 04 · What Remains in the Air · V001
 
-12 December 2026 · Prototype · Current direction · [Open](../experiments/exp04/v001/) · [JPEG](../previews/exp04-v001.jpg)
+12 December 2026 · Prototype · Early prototype · [Open](../experiments/exp04/v001/) · [JPEG](../previews/exp04-v001.jpg)
 
 In a coastal section of Tel Aviv–Yafo, simulated wind and traffic pass through suspended particles. Hold the image to expose the traces of earlier hours.
 
@@ -21,3 +21,55 @@ A first material study. Five simulated controls change the permeability, thickne
 ## Future concepts
 
 EXP 02 · Material Memory and EXP 03 · Urban Weave are conceptual directions only.
+
+## EXP 04 · Spatial Identity · V002
+
+[Open](../experiments/exp04/v002/) · [JPEG](../previews/exp04-v002.jpg)
+
+## EXP 05 · V003 · Beyond the Visible
+
+13 December 2026 · [Open](../experiments/exp05/v003/) · [JPEG](../previews/exp05-v003.jpg)
+
+The closer we look, the more of the city’s past we can see. Choose “זיכרון משותף” to reveal two sites with the same particle average.
+
+ככל שמתקרבים לעיר, העבר שלה נחשף. בחרו ב״זיכרון משותף״ כדי לגלות מה מסתתר מאחורי ממוצע חלקיקים זהה בשתי תחנות.
+
+## EXP 05 · V002 A · Breathing Membrane
+
+13 December 2026 · [Open](../experiments/exp05/v002/a.html) · [JPEG](../previews/exp05-v002-a.jpg)
+
+Pores open and close in a translucent skin. Compare the passage of light across two sampling sites.
+
+פתחים מתרחבים ומתכווצים במעטפת שקופה. השוו את מעבר האור בין שני מוקדי מדידה.
+
+## EXP 05 · V002 B · Living Fibers
+
+13 December 2026 · [Open](../experiments/exp05/v002/b.html) · [JPEG](../previews/exp05-v002-b.jpg)
+
+A strand stretches in coastal wind. A second study follows the pulse of traffic on Ayalon.
+
+סיבים נמתחים ברוח החוף. בניסוי נוסף הם מקבלים את פעימות התנועה באיילון.
+
+## EXP 05 · V002 C · Matter That Remembers
+
+13 December 2026 · [Open](../experiments/exp05/v002/c.html) · [JPEG](../previews/exp05-v002-c.jpg)
+
+A seam appears for each reported day above a reference value. Wind traces follow a different clock.
+
+כל יום שדווח מעל ערך הייחוס מותיר תפר. לעקבות הרוח יש ציר זמן משלהן.
+
+## EXP 05 · V002 M · Material State Matrix
+
+13 December 2026 · [Open](../experiments/exp05/v002/) · [JPEG](../previews/exp05-v002-m.jpg)
+
+Four material identities under changing conditions. Remove color and look for the structure that persists.
+
+ארבע זהויות חומריות בתנאים משתנים. הסירו את הצבע וחפשו את המבנה שנשמר.
+
+## EXP 05 · V001 · Measured City
+
+13 December 2026 · [Open](../experiments/exp05/v001/) · [JPEG](../previews/exp05-v001.jpg)
+
+On 2 June 2023, the coastal wind shifts between noon and 15:00. The daily particle value stays the same.
+
+בין הצהריים לשלוש ב־2 ביוני 2023 רוח החוף שינתה כיוון. ערך החלקיקים היומי נותר קבוע.
