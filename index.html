@@ -56,7 +56,7 @@ h1 em{font:italic 1.08em/.96 Georgia,'Times New Roman',serif;letter-spacing:-.05
 .controls span{margin-inline-end:14px;font-size:11px;font-family:monospace;letter-spacing:.1em}
 .round{display:grid;place-items:center;width:36px;height:36px;border:1px solid #404448;border-radius:50%}
 .round:hover{border-color:var(--accent)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .item{gap:clamp(12px,1.65vw,30px);padding:10px;position:relative;border:1px solid var(--line);text-align:start;transition:background .25s}
 .item:hover{background:#101317}
 .item[aria-pressed=true]{border-color:#729a9d;background:#0b1014}
@@ -83,6 +83,7 @@ html[lang=he] #bodyCopy{text-align:left}
 html[lang=he] .cta,html[lang=he] .meta{justify-content:flex-end;flex-direction:row-reverse}
 html[lang=he] dt{letter-spacing:0;font:14px Arial}
 @media(min-width:2100px){footer{margin:auto;padding-inline:var(--pad)}}
+@media(min-width:761px){.item{gap:12px}.item img{width:31%}.item b{font-size:clamp(15px,1.27vw,26px)}.item:after{display:none}}
 @media(max-width:970px){.copy{width:53%}.art{width:70%}.art img{object-fit:contain}.copy p{max-width:19em}.item:after{display:none}.item b{font-size:16px}.cta{gap:16px}}
 @media(max-width:760px){
 header{height:auto;padding-block:22px;flex-wrap:wrap;gap:18px}.identity svg{width:42px}.identity small{font-size:11px}
@@ -111,18 +112,19 @@ footer{font-size:11px;gap:12px;flex-wrap:wrap}
 <section class="hero" aria-labelledby="title">
 <a class="art" id="art" href="experiments/exp04/v001/" tabindex="-1"><img id="shot" src="previews/exp04-v001.jpg" alt="Suspended blue currents above amber traffic and layers of sediment"></a>
 <div class="copy" aria-live="polite">
-<div class="tag"><span id="exp">EXP 04</span><i></i><span>V001</span><span id="status">Prototype</span></div>
+<div class="tag"><span id="exp">EXP 04</span><i></i><span id="edition">V001</span><span id="status">Prototype</span></div>
 <h1 id="title">What Remains<br><em>in the Air</em></h1>
 <p id="bodyCopy">Wind moves on. Traffic fades. A cross-section of Tel Aviv–Yafo holds the traces of a day in the air.</p>
 <div class="cta"><a class="link" id="launch" href="experiments/exp04/v001/"><span id="open">Open experiment</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M4 4h12v12"/></svg></a><button id="notes" class="notes">Study notes</button></div>
 <div class="meta"><span id="simulation">Simulated data only</span><time datetime="2026-12-12">12 DEC 2026</time></div>
 </div></section>
 <section class="shelf" aria-labelledby="indexLabel">
-<div class="row"><h2 class="mono" id="indexLabel">Experiment index</h2><div class="controls"><span id="position">01 / 02</span>
+<div class="row"><h2 class="mono" id="indexLabel">Experiment index</h2><div class="controls"><span id="position">01 / 03</span>
 <button id="prev" class="round" aria-label="Previous experiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
 <button id="next" class="round" aria-label="Next experiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div>
 <div class="cards">
-<button class="item" aria-pressed="true"><img src="previews/exp04-v001.jpg" alt=""><span><span class="mono">EXP 04 &nbsp; / &nbsp; V001</span><b>What Remains in the Air</b><small>Prototype · Current study</small></span></button>
+<button class="item" aria-pressed="true"><img src="previews/exp04-v002.jpg" alt=""><span><span class="mono">EXP 04 &nbsp; / &nbsp; V002</span><b>Spatial Identity</b><small>Prototype · Current study</small></span></button>
+<button class="item" aria-pressed="false"><img src="previews/exp04-v001.jpg" alt=""><span><span class="mono">EXP 04 &nbsp; / &nbsp; V001</span><b>What Remains in the Air</b><small>Prototype · First edition</small></span></button>
 <button class="item" aria-pressed="false"><img src="previews/exp01-v001.jpg" alt=""><span><span class="mono">EXP 01 &nbsp; / &nbsp; V001</span><b>Breathing Membrane</b><small>Archived · Material study</small></span></button>
 </div></section>
 </main>
@@ -131,6 +133,12 @@ footer{font-size:11px;gap:12px;flex-wrap:wrap}
 <script>
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.item')];
 const studies=[
+{n:'04',v:'002',title:'Spatial<br><em>Identity</em>',name:'זהות מרחבית',status:['Prototype','אבטיפוס'],
+text:['What Remains in the Air · Four rhythms share a floating city. Follow the coast, the arteries, the dense core and the openings along the Yarkon.','מה שנשאר באוויר · ארבעה מקצבים בעיר מרחפת אחת. עקבו אחר קו החוף, עורקי התנועה, לב העיר והמרחב הפתוח לאורך הירקון.'],
+question:['Can you recognize a place by its motion and material when color and labels disappear?','האם אפשר לזהות מקום לפי תנועה וחומר גם כשהצבע והשמות נעלמים?'],
+data:['Environmental signals are simulated. Geographic references use Tel Aviv–Yafo municipal layers 504 and 508 and public station metadata from the Ministry of Environmental Protection.','ערכי הסביבה מדומים. הייחוס הגאוגרפי מבוסס על שכבות 504 ו־508 של עיריית תל אביב–יפו ועל קטלוג התחנות של המשרד להגנת הסביבה.'],
+interaction:['Drag to orbit. Select 1–4 to focus, G for geography. Try the grayscale spatial test or compare with V001.','גררו לסיבוב, בחרו 1–4 למיקוד ו־G לגאוגרפיה. נסו את מבחן הגוונים האפורים והשוו לגרסה הראשונה.'],
+alt:'Folded currents lifting above the lights of Tel Aviv–Yafo'},
 {n:'04',title:'What Remains<br><em>in the Air</em>',status:['Prototype','אבטיפוס'],name:'מה שנשאר באוויר',
 text:[$('bodyCopy').textContent,'הרוח חולפת. התנועה דועכת. בחתך של תל אביב–יפו נשארות באוויר עקבות של יממה שלמה.'],
 question:['When rush hour ends, what remains suspended above the city?','מה נשאר תלוי מעל העיר כשהעומס בכבישים מתפוגג?'],
@@ -144,12 +152,14 @@ data:['Five simulated design values control transparency, aperture, wall thickne
 interaction:['Rotate, adjust five controls, then save a state and compare A with B.','סובבו את הגוף, שנו את חמשת המשתנים ושמרו מצב להשוואה בין A ל־B.'],
 alt:'A translucent porous shell suspended in darkness'}];
 let i=0,h=0;
-const tr=(en,he)=>h?he:en, path=s=>'experiments/exp'+s.n+'/v001/', photo=s=>'previews/exp'+s.n+'-v001.jpg';
+const tr=(en,he)=>h?he:en, ver=s=>'V'+(s.v||'001'), when=s=>s.v?'13 DEC 2026':'12 DEC 2026', path=s=>'experiments/exp'+s.n+'/'+ver(s).toLowerCase()+'/', photo=s=>'previews/exp'+s.n+'-'+ver(s).toLowerCase()+'.jpg';
 function select(k,focus=false){
 i=(k+studies.length)%studies.length;const s=studies[i];
 cards.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
 $('shot').src=photo(s);$('shot').alt=s.alt;$('art').href=$('launch').href=path(s);
-$('exp').textContent='EXP '+s.n;$('status').textContent=s.status[h];$('title').innerHTML=s.title;$('bodyCopy').textContent=s.text[h];$('position').textContent='0'+(i+1)+' / 02';
+$('exp').textContent='EXP '+s.n;$('status').textContent=s.status[h];$('title').innerHTML=s.title;$('bodyCopy').textContent=s.text[h];$('position').textContent='0'+(i+1)+' / 03';
+$('edition').textContent=ver(s);const date=document.querySelector('time');date.dateTime=s.v?'2026-12-13':'2026-12-12';date.textContent=when(s);
+$('simulation').textContent=s.v?tr('Simulated signals · Geographic reference','ערכי סביבה מדומים · ייחוס גאוגרפי'):tr('Simulated data only','נתונים מדומים בלבד');
 if(focus&&innerWidth<=760) $('gallery').scrollIntoView();
 }
 cards.forEach((el,j)=>el.onclick=()=>select(j,true));
@@ -157,16 +167,17 @@ $('prev').onclick=()=>select(i-1,true);$('next').onclick=()=>select(i+1,true);
 $('lang').onclick=()=>{
 h=1-h;document.documentElement.lang=h?'he':'en';
 for(const [key,en,he] of [['lang','עברית','English'],['galleryLabel','Gallery','גלריה'],['concepts','Concepts','כיוונים'],['about','About','אודות'],['open','Open experiment','פתיחת הניסוי'],['notes','Study notes','על הניסוי'],['simulation','Simulated data only','נתונים מדומים בלבד'],['preview','Download still ↓','הורדת צילום ↓'],['indexLabel','Experiment index','אינדקס ניסויים']])$(key).textContent=tr(en,he);
-cards[0].querySelector('small').textContent=tr('Prototype · Current study','אבטיפוס · בפיתוח');cards[1].querySelector('small').textContent=tr('Archived · Material study','בארכיון · ניסוי חומרי');select(i)
+cards[0].querySelector('small').textContent=tr('Prototype · Current study','אבטיפוס · בפיתוח');cards[1].querySelector('small').textContent=tr('Prototype · First edition','אבטיפוס · גרסה ראשונה');cards[2].querySelector('small').textContent=tr('Archived · Material study','בארכיון · ניסוי חומרי');select(i)
 }
 function show(key,title,body){
 $('eyebrow').textContent=key;$('content').innerHTML='<h2 id="heading">'+title+'</h2>'+body;$('dialog').showModal();$('dialog').scrollTop=0
 }
-$('notes').onclick=()=>{let s=studies[i];show('EXP '+s.n+' / V001 · 12 DEC 2026',h?s.name:cards[i].querySelector('b').textContent,
-'<p>'+s.text[h]+'</p><dl>'+[[tr('Question','שאלת מחקר'),s.question[h]],[tr('Simulated data only','נתונים מדומים בלבד'),s.data[h]],[tr('Interaction','אינטראקציה'),s.interaction[h]]].map(([t,v])=>'<dt>'+t+'</dt><dd>'+v+'</dd>').join('')+'</dl><details><summary>'+tr('Version history','היסטוריית גרסאות')+'</summary><a href="'+path(s)+'">V001 · 12 DEC 2026 ↗</a><p>'+tr('First version. No previous releases.','גרסה ראשונה. אין גרסאות קודמות.')+'</p></details><a href="'+photo(s)+'" download="exp'+s.n+'-v001.jpg">'+tr('Download browser still ↓','הורדת צילום מהדפדפן ↓')+'</a>')};
+$('notes').onclick=()=>{let s=studies[i];show('EXP '+s.n+' / '+ver(s)+' · '+when(s),h?s.name:cards[i].querySelector('b').textContent,
+'<p>'+s.text[h]+'</p><dl>'+[[tr('Question','שאלת מחקר'),s.question[h]],[tr('Simulated data only','נתונים מדומים בלבד'),s.data[h]],[tr('Interaction','אינטראקציה'),s.interaction[h]]].map(([t,v])=>'<dt>'+t+'</dt><dd>'+v+'</dd>').join('')+'</dl><details><summary>'+tr('Version history','היסטוריית גרסאות')+'</summary><a href="'+path(s)+'">'+ver(s)+' · '+when(s)+' ↗</a><p>'+(s.v?'<a href="experiments/exp04/v001/">V001 · 12 DEC 2026 ↗</a>':tr('First version. No previous releases.','גרסה ראשונה. אין גרסאות קודמות.'))+'</p></details><a href="'+photo(s)+'" download="'+photo(s).split('/').pop()+'">'+tr('Download browser still ↓','הורדת צילום מהדפדפן ↓')+'</a>')};
 $('concepts').onclick=()=>show('02 / 03',tr('Future studies','כיוונים עתידיים'),'<p>'+tr('Two open questions. Both are concepts awaiting a first experiment.','שתי שאלות פתוחות. שני הכיוונים נמצאים בשלב הרעיון בלבד.')+'</p><h3 dir="ltr">02 &nbsp; Material Memory</h3><p>'+tr('If the air clears, how long should the material remember?','כשהאוויר מתנקה, כמה זמן החומר אמור לזכור?')+'</p><h3 dir="ltr">03 &nbsp; Urban Weave</h3><p>'+tr('Where do the rhythms of a street and the wind from the sea cross?','היכן מצטלבים קצב הרחוב והרוח שמגיעה מהים?')+'</p>');
 $('about').onclick=()=>show('Interactive Design Research Studio','Urban Metabolism','<p>'+tr('Tel Aviv–Yafo takes in air, moves people and leaves a residue. These experiments explore how a visitor might sense processes that unfold at different speeds.','תל אביב–יפו קולטת אוויר, מניעה אנשים ומשאירה משקעים. הניסויים בוחנים כיצד מבקר יכול לחוש תהליכים שמתרחשים בקצבים שונים.')+'</p><p>'+tr('EXP 04 is the current prototype. EXP 01 preserves an earlier material study. Both use simulation only. Neither uses a camera, a microphone or live measurements.','EXP 04 הוא האבטיפוס הנוכחי. EXP 01 מתעד ניסוי חומרי מוקדם. שניהם מבוססים על הדמיה בלבד ופועלים ללא מצלמה, מיקרופון או מדידות חיות.')+'</p>');
-$('preview').onclick=()=>{const a=document.createElement('a');a.href=photo(studies[i]);a.download='exp'+studies[i].n+'-v001.jpg';a.click()};
+$('preview').onclick=()=>{const a=document.createElement('a');a.href=photo(studies[i]);a.download=photo(studies[i]).split('/').pop();a.click()};
 $('dismiss').onclick=()=>$('dialog').close();
 document.addEventListener('keydown',e=>{if(!$('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key))select(i+(e.key==='ArrowLeft'?-1:1))});
+select(0);
 </script></body></html>
