@@ -15,3 +15,12 @@ Add Measured City, the four Living Matter studies and Beyond the Visible. Preser
 
 - Add [The Living Filament](experiments/exp05/v004/), [Hebrew documentation](experiments/exp05/v004/Review_HE.html) and original browser captures.
 - The public artwork differs from the approved private file by one byte in the visible edition number. The nine earlier editions remain intact.
+
+
+## 05.006.4 | 14 December 2026 | Academic submission
+
+URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Seri & Yehuda Mizrahi | Design&AI | M.Des. | Design for Technological Environments | HIT | Holon Institute of Technology | 2026
+
+מיכל סרי ויהודה מזרחי
+
+Updated only the visible header number in the publication copy to 05.006.4. Added the Rising Voices edition, browser still, bilingual operator guide, source register, architecture, notices and a linked design history. The compact feed is part of the approved artifact. No earlier edition has been replaced.
