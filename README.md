@@ -10,13 +10,13 @@ M.Des. | Design for Technological Environments
 HIT | Holon Institute of Technology  
 2026
 
-## Live installation | EXP 05 V006.4
+## Live installation | EXP 05 V006.5
 
-**[Open Rising Voices](https://michalgt-create.github.io/urban-metabolism-studio/experiments/exp05/v006-4/)** · [Gallery](https://michalgt-create.github.io/urban-metabolism-studio/) · [Operator manual](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/guide.html) · [Creative Evolution Tree](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/evolution.html)
+**[Open Rising Voices](https://michalgt-create.github.io/urban-metabolism-studio/experiments/exp05/v006-5/)** · [Gallery](https://michalgt-create.github.io/urban-metabolism-studio/) · [Operator manual](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/guide.html) · [Creative Evolution Tree](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/evolution.html)
 
 In a slowly turning image of Tel Aviv, two monitoring sites share a mean particulate concentration. Stay with the image and their histories separate. Beside it, ordinary remarks fade faster than the marks they accompany.
 
-![The approved artwork in a browser with simulated speakers and no camera](previews/exp05-v006-4.jpg)
+![The approved artwork in a browser with simulated speakers and no camera](previews/exp05-v006-5.jpg)
 
 ## Project overview
 
@@ -32,7 +32,7 @@ The study asks how a visual comparison can preserve differences that a mean conc
 
 ## Environmental data sources
 
-Weather observations come from the Israel Meteorological Service. IMS is not responsible for the data or their use and is not a party to this publication. The Ministry of Environmental Protection supplied air monitoring summaries. Israel's Central Bureau of Statistics published the Route 20 profiles. Municipal material provides geographic references and a local noise survey. [See dates, tables, limits and original sources](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/sources.html).
+Weather observations come from the Israel Meteorological Service. IMS is not responsible for the data or their use and is not a party to this publication. The Ministry of Environmental Protection supplied air monitoring summaries. Israel's Central Bureau of Statistics published the Route 20 profiles. Municipal material provides geographic references and a local noise survey. [See dates, tables, limits and original sources](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/sources.html).
 
 ## Data-to-material translation
 
@@ -55,11 +55,11 @@ Choose 1 for an overview, 2 for focus and 3 for discovery. Stay while a ring clo
 
 ## Rising Voices
 
-Participation introduces a colored drawing and a fictional handle. A local worker estimates face landmarks. A quality gate selects a stable, well-framed crop and converts it to a drawing. The system selects fictional Hebrew lines from a finite bank. These are not participant quotations. It does not infer beliefs, emotions or identity. A focused PM reading can influence timing and weighting. A simulation supports up to four fictional figures.
+Participation introduces a colored drawing and a fictional handle. A local worker estimates face landmarks. A quality gate selects a stable, well-framed crop and converts it to a drawing. A ring closes around the new portrait before its first message. The studio shows framing feedback. The system selects fictional Hebrew lines from a finite bank. These are not participant quotations. It does not infer beliefs, emotions or identity. A focused PM reading can influence timing and weighting. A simulation supports up to four fictional figures.
 
 ## Technology stack
 
-HTML, CSS, JavaScript, WebGL2, GLSL, Canvas, MediaDevices, Web Workers, MediaPipe Tasks Vision, WebAssembly and embedded JSON. Python packages the private build. Git tracks versions. GitHub Pages serves static files. [Architecture and processing details](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/technology.html).
+HTML, CSS, JavaScript, WebGL2, GLSL, Canvas, MediaDevices, Web Workers, MediaPipe Tasks Vision, WebAssembly and embedded JSON. Python packages the private build. Git tracks versions. GitHub Pages serves static files. [Architecture and processing details](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/technology.html).
 
 ## Privacy and ethical considerations
 
@@ -67,7 +67,7 @@ Obtain consent outside the interface before enabling video. Keep bystanders out 
 
 ## System architecture
 
-The archive feeds a material mapper and a procedural renderer. The studio controls selection and visibility. A separate local camera path handles either distance or portrait capture. Dialogue memory controls repetition independently of environmental memory. [System diagram](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/technology.html).
+The archive feeds a material mapper and a procedural renderer. The studio controls selection and visibility. A separate local camera path handles either distance or portrait capture. Dialogue memory controls repetition independently of environmental memory. [System diagram](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/technology.html).
 
 ## Creative evolution
 
@@ -76,8 +76,8 @@ EXP 01 tested a simulated membrane. EXP 04 introduced a spatial city. EXP 05 mov
 ## Repository structure
 
 - [Gallery source](index.html) and [browser stills](previews/).
-- [Final standalone source](experiments/exp05/v006-4/index.html) with embedded runtime, observations, texts and shaders.
-- [Documentation](documentation/v006-4/) and [checksums](documentation/SHA256SUMS).
+- [Final standalone source](experiments/exp05/v006-5/index.html) with embedded runtime, observations, texts and shaders.
+- [Documentation](documentation/v006-5/) and [checksums](documentation/SHA256SUMS).
 
 ## How to run
 
@@ -89,11 +89,11 @@ Use Chrome or Edge with JavaScript, WebGL2 and a wide display. The camera path r
 
 ## Operating instructions
 
-For a camera-free rehearsal choose Studio, section 05, advanced settings and one to four figures. Leave the camera off. H enters exhibition mode. Esc exits. Use the explicit video stop control after participation. [Hebrew and English instructions](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/guide.html).
+For a camera-free rehearsal choose Studio, section 05, advanced settings and one to four figures. Leave the camera off. H enters exhibition mode. Esc exits. Use the explicit video stop control after participation. [Hebrew and English instructions](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/guide.html).
 
 ## Limitations
 
-The default atlas combines different periods. It cannot estimate exposure, explain a pollution source, predict air quality or monitor current conditions. Positions are approximate. Lighting, occlusion and crossing paths may affect tracking. The on-screen header reads 05.006.4. The browser tab and archive return control retain the earlier label. The submitted file is identified by path, metadata and checksum.
+The default atlas combines different periods. It cannot estimate exposure, explain a pollution source, predict air quality or monitor current conditions. Positions are approximate. Lighting, occlusion and crossing paths may affect tracking. The on-screen header reads 05.006.5. The submitted file is identified by path, metadata and checksum.
 
 ## AI disclosure
 
@@ -101,15 +101,15 @@ Michal Seri and Yehuda Mizrahi made the design decisions. ChatGPT supported rese
 
 ## References
 
-[Source register](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/sources.html) · [Third-party notices](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/notices.html) · [Technical documentation](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-4/technology.html)
+[Source register](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/sources.html) · [Third-party notices](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/notices.html) · [Technical documentation](https://michalgt-create.github.io/urban-metabolism-studio/documentation/v006-5/technology.html)
 
 No new license is granted for the original work. The third-party notices cover their respective components.
 
 ## Version information
 
-05.006.4 | 14 December 2026 | Design approved | Parent 05.006.3
+05.006.5 | 14 December 2026 | Design approved | Parent 05.006.4
 
-SHA-256 `0f7453f5b80f37fdfc160c22edcaa8166701178a965ed1b0249fa679546ec432`
+SHA-256 `d36703df85daccddb954ceafe27a35a03bd2839b99312f7cbf8816fa1a2153b3`
 
 ### Publication workflow
 

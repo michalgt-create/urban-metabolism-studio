@@ -24,3 +24,12 @@ URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Se
 מיכל סרי ויהודה מזרחי
 
 Updated only the visible header number in the publication copy to 05.006.4. Added the Rising Voices edition, browser still, bilingual operator guide, source register, architecture, notices and a linked design history. The compact feed is part of the approved artifact. No earlier edition has been replaced.
+
+
+## 05.006.5 | Rising Voices | 14 December 2026
+
+URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Seri & Yehuda Mizrahi | Design&AI | M.Des. | Design for Technological Environments | HIT | Holon Institute of Technology | 2026
+
+מיכל סרי ויהודה מזרחי
+
+Each new voice enters after the portrait forms. The studio now carries the dialogue disclosure and framing feedback. Capture tolerates slower processing. The previous version is preserved.
