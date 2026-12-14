@@ -96,3 +96,14 @@ URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Se
 What do we overlook when we speak about air in averages? Everyday speech passes over a body shaped by historical observations. The speakers in the still are simulations. All dialogue is fictional.
 
 מה נעלם כשמדברים על האוויר בממוצעים? אמירות בדיוניות חולפות לצד עקבות שנשארו בחומר העירוני. בתצלום המסך מופיעות דמויות הדמיה בלבד.
+
+
+## 05.006.5 | Rising Voices | 14 December 2026
+
+URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Seri & Yehuda Mizrahi | Design&AI | M.Des. | Design for Technological Environments | HIT | Holon Institute of Technology | 2026
+
+מיכל סרי ויהודה מזרחי
+
+[Installation](../experiments/exp05/v006-5/) · [Preview](../previews/exp05-v006-5.jpg) · [Operator guide](v006-5/guide.html) · [Evolution](v006-5/evolution.html) · [Parent](../experiments/exp05/v006-4/)
+
+טבעת נסגרת סביב דיוקן המשתתף לפני שהאמירה הראשונה מופיעה. השיח בדיוני. בצילום מופיעות דמויות הדמיה.
