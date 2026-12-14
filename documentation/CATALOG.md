@@ -83,3 +83,16 @@ A single thread marks distance. Where a local history is available, a ring recor
 הסיב מסמן את המרחק מהעיר. במוקדים שיש בהם עבר מתועד, טבעת מציינת את משך השהייה.
 
 [לפני](../experiments/exp05/v004/before.jpg) · [אחרי](../experiments/exp05/v004/after.jpg) · [שהייה](../experiments/exp05/v004/timer.jpg) · [השוואה](../experiments/exp05/v004/paired.jpg)
+
+
+## EXP 05 | V006.4 | Rising Voices
+
+URBAN METABOLISM | A Data-Driven Interactive Installation | Created by Michal Seri & Yehuda Mizrahi | Design&AI | M.Des. | Design for Technological Environments | HIT | Holon Institute of Technology | 2026
+
+מיכל סרי ויהודה מזרחי | 14.12.2026 | Academic submission
+
+[Installation](../experiments/exp05/v006-4/index.html) · [Browser still](../previews/exp05-v006-4.jpg) · [Operator guide](v006-4/guide.html) · [Evolution](v006-4/evolution.html)
+
+What do we overlook when we speak about air in averages? Everyday speech passes over a body shaped by historical observations. The speakers in the still are simulations. All dialogue is fictional.
+
+מה נעלם כשמדברים על האוויר בממוצעים? אמירות בדיוניות חולפות לצד עקבות שנשארו בחומר העירוני. בתצלום המסך מופיעות דמויות הדמיה בלבד.
